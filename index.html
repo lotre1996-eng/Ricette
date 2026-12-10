@@ -914,6 +914,20 @@ button,.tb,[data-act]{touch-action:manipulation}
 var UNITS=["g","kg","ml","l","cucchiai","cucchiaini","tazze","pizzico","pezzi","spicchi","q.b."];
 var LS="quaderno-ricette-v1";
 var TABS=["list","menu","shop","search","settings"],dishes=[],dedit=null,dq="",recFrom="",pq="",hintUntil=0,spKey="",DK="quaderno-menu-v1",tab="list",recipes=[],selId=null,editing=null,sure=false,view="list",sq="",collapsed={},gsel="",groups=[],addingG=false,flt="tutte",scaleTo=0,shop={entries:[],checked:{}};
+var DGK="quaderno-gruppi-piatti-v1";
+function loadDG(){try{var a=JSON.parse(localStorage.getItem(DGK)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x.trim()}):[]}catch(e){return []}}
+var dgroups=loadDG(),dgsel="",addingDG=false,dhintUntil=0;
+function persistDG(){lsSet(DGK,dgroups);queuePush()}
+function uniqNames(a){var m={},o=[];(a||[]).forEach(function(g){g=String(g||"").trim();if(g&&!m[g.toLowerCase()]){m[g.toLowerCase()]=1;o.push(g)}});return o}
+function dgroupNames(){return uniqNames(dgroups.concat(dishes.map(function(d){return d.group||""}))).sort(function(x,y){return x.localeCompare(y,"it")})}
+function dgroupBarHTML(){
+  var names=dgroupNames(),sel=dgsel;
+  if(sel&&!names.some(function(g){return g.toLowerCase()===sel.toLowerCase()}))sel="";
+  var h='<div class="gchw"><div class="gch" aria-label="Gruppi"><button class="gchip add" data-act="dnewg">+ Gruppo</button><button class="gchip'+(!sel?" on":"")+'" data-act="dgsel" data-g="">Tutte</button>'+names.map(function(g){return '<button class="gchip'+(g.toLowerCase()===sel.toLowerCase()?" on":"")+'" data-act="dgsel" data-g="'+esc(g)+'">'+esc(g)+'</button>'}).join("")+'</div></div>';
+  if(addingDG)h+='<div class="gnew"><input id="dg-new" placeholder="Nome del gruppo, per esempio primi" aria-label="Nome del gruppo" maxlength="40"><button class="b p" data-act="dgsave">Crea</button><button class="b" data-act="dgcancel">Annulla</button></div>';
+  if(addingDG||Date.now()<dhintUntil)h+='<p class="ghint">Tieni premuto un piatto per aggiungerlo a un gruppo, o un gruppo per eliminarlo.</p>';
+  return h;
+}
 var PLK="quaderno-piano-v1",MTK="ever-mtab",PDAYS=["lun","mar","mer","gio","ven","sab","dom"],PDN=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"],PDS=["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],
   PSLOTS=[["b","Colazione"],["s","Spuntino"],["l","Pranzo"],["m","Merenda"],["c","Cena"]];
 function planNorm(p){
@@ -1031,6 +1045,33 @@ var LANG="it",DICT={},ORIG=new WeakMap(),ORIGA=new WeakMap(),I18N_ON=false;
 "Nessuna ricetta pubblicata.":["No published recipes.","Sin recetas publicadas.","Aucune recette publiée.","没有已发布的食谱。"],"ricette":["recipes","recetas","recettes","食谱"],"follower":["followers","seguidores","abonnés","粉丝"],"seguiti":["following","siguiendo","abonnements","关注"],"‹ Esplora":["‹ Explore","‹ Explorar","‹ Explorer","‹ 探索"],"‹ Indietro":["‹ Back","‹ Atrás","‹ Retour","‹ 返回"],
 "Ricetta pubblicata su Esplora.":["Recipe published on Explore.","Receta publicada en Explorar.","Recette publiée sur Explorer.","食谱已发布到探索。"],"Pubblicazione aggiornata.":["Publication updated.","Publicación actualizada.","Publication mise à jour.","发布已更新。"],"Ricetta ritirata da Esplora.":["Recipe removed from Explore.","Receta retirada de Explorar.","Recette retirée d’Explorer.","食谱已从探索中撤下。"],"Profilo aggiornato.":["Profile updated.","Perfil actualizado.","Profil mis à jour.","资料已更新。"],
 "Accedi con Google per seguire i cuochi.":["Sign in with Google to follow cooks.","Inicia sesión con Google para seguir a cocineros.","Connectez-vous avec Google pour suivre des cuisiniers.","请用 Google 登录以关注厨师。"],"Accedi con Google per pubblicare le tue ricette.":["Sign in with Google to publish your recipes.","Inicia sesión con Google para publicar tus recetas.","Connectez-vous avec Google pour publier vos recettes.","请用 Google 登录以发布你的食谱。"]};["en","es","fr","zh"].forEach(function(l,j){Object.keys(X).forEach(function(k){if(!DICT[l][k])DICT[l][k]=X[k][j]})})})();
+(function(){var X={"Aggiungi":["Add","Añadir","Ajouter","添加"],"Apri la ricetta":["Open the recipe","Abrir la receta","Ouvrir la recette","打开食谱"],"Carico":["Loading","Cargando","Chargement","加载中"],"Carico la ricetta":["Loading the recipe","Cargando la receta","Chargement de la recette","正在加载食谱"],
+"Il tuo nome":["Your name","Tu nombre","Votre nom","你的名字"],"Due parole su di te":["A few words about you","Unas palabras sobre ti","Quelques mots sur vous","说说你自己"],
+"Accedi con Google per vedere i cuochi che segui e le tue ricette pubblicate.":["Sign in with Google to see the cooks you follow and your published recipes.","Inicia sesión con Google para ver a los cocineros que sigues y tus recetas publicadas.","Connectez-vous avec Google pour voir les cuisiniers que vous suivez et vos recettes publiées.","请用 Google 登录，查看你关注的厨师和你已发布的食谱。"],
+"Da 3 a 20 caratteri: lettere minuscole, numeri, punto e trattino basso. Non si può cambiare.":["3 to 20 characters: lowercase letters, numbers, dot and underscore. It can’t be changed.","De 3 a 20 caracteres: letras minúsculas, números, punto y guion bajo. No se puede cambiar.","De 3 à 20 caractères : lettres minuscules, chiffres, point et tiret bas. Il ne peut pas être modifié.","3 到 20 个字符：小写字母、数字、点和下划线。之后无法更改。"],
+"Non sono riuscito a ritirare la ricetta. Riprova.":["I couldn’t remove the recipe. Try again.","No pude retirar la receta. Inténtalo de nuevo.","Je n’ai pas pu retirer la recette. Réessayez.","无法撤下食谱，请重试。"],
+"Non sono riuscito ad aggiornare. Riprova.":["I couldn’t update. Try again.","No pude actualizar. Inténtalo de nuevo.","Je n’ai pas pu mettre à jour. Réessayez.","无法更新，请重试。"],
+"Sii il primo: tieni premuta una tua ricetta nell’elenco e scegli «Pubblica su Esplora».":["Be the first: press and hold one of your recipes in the list and choose “Publish on Explore”.","Sé el primero: mantén pulsada una de tus recetas en la lista y elige «Publicar en Explorar».","Soyez le premier : maintenez une de vos recettes dans la liste et choisissez « Publier sur Explorer ».","成为第一个：在列表中长按你的一份食谱，选择“发布到探索”。"],
+"Tieni premuta una tua ricetta nell’elenco e scegli «Pubblica su Esplora».":["Press and hold one of your recipes in the list and choose “Publish on Explore”.","Mantén pulsada una de tus recetas en la lista y elige «Publicar en Explorar».","Maintenez une de vos recettes dans la liste et choisissez « Publier sur Explorer ».","在列表中长按你的一份食谱，选择“发布到探索”。"],
+"Non riesco a leggere le ricette pubblicate. Riprova tra poco.":["I can’t read the published recipes. Try again shortly.","No puedo leer las recetas publicadas. Inténtalo de nuevo en un momento.","Impossible de lire les recettes publiées. Réessayez dans un instant.","无法读取已发布的食谱，请稍后重试。"],
+"Non riesco a raggiungere Esplora. Controlla la connessione e riprova.":["I can’t reach Explore. Check your connection and try again.","No puedo conectar con Explorar. Revisa la conexión e inténtalo de nuevo.","Impossible de joindre Explorer. Vérifiez la connexion et réessayez.","无法连接探索。请检查网络后重试。"],
+"Non sono riuscito a creare il profilo. Riprova.":["I couldn’t create the profile. Try again.","No pude crear el perfil. Inténtalo de nuevo.","Je n’ai pas pu créer le profil. Réessayez.","无法创建资料，请重试。"],
+"Non sono riuscito a pubblicare. Controlla la connessione e riprova.":["I couldn’t publish. Check your connection and try again.","No pude publicar. Revisa la conexión e inténtalo de nuevo.","Je n’ai pas pu publier. Vérifiez la connexion et réessayez.","无法发布。请检查网络后重试。"],
+"Non sono riuscito a pubblicare. Riprova.":["I couldn’t publish. Try again.","No pude publicar. Inténtalo de nuevo.","Je n’ai pas pu publier. Réessayez.","无法发布，请重试。"],
+"Non sono riuscito a salvare. Riprova.":["I couldn’t save. Try again.","No pude guardar. Inténtalo de nuevo.","Je n’ai pas pu enregistrer. Réessayez.","无法保存，请重试。"],
+"Questo username è già in uso, scegline un altro.":["This username is already taken, choose another one.","Este nombre de usuario ya está en uso, elige otro.","Ce nom d’utilisateur est déjà pris, choisissez-en un autre.","该用户名已被占用，请换一个。"],
+"Username non valido: da 3 a 20 caratteri tra lettere minuscole, numeri, punto e trattino basso.":["Invalid username: 3 to 20 characters among lowercase letters, numbers, dot and underscore.","Nombre de usuario no válido: de 3 a 20 caracteres entre letras minúsculas, números, punto y guion bajo.","Nom d’utilisateur invalide : de 3 à 20 caractères parmi lettres minuscules, chiffres, point et tiret bas.","用户名无效：3 到 20 个字符，仅限小写字母、数字、点和下划线。"],
+"Esplora non è ancora attivo: manca la configurazione del database.":["Explore isn’t active yet: the database setup is missing.","Explorar aún no está activo: falta la configuración de la base de datos.","Explorer n’est pas encore actif : la configuration de la base de données manque.","探索功能尚未启用：缺少数据库配置。"],
+"Il collegamento al database non è attivo, quindi Esplora non è disponibile.":["The database connection isn’t active, so Explore isn’t available.","La conexión con la base de datos no está activa, así que Explorar no está disponible.","La connexion à la base de données n’est pas active : Explorer n’est pas disponible.","数据库连接未启用，因此无法使用探索。"],
+"Serve la connessione a internet.":["An internet connection is required.","Se necesita conexión a internet.","Une connexion internet est nécessaire.","需要联网。"],
+"Manca la configurazione nel database: apri il file supabase-esplora.sql, incollalo in Supabase (SQL Editor) e premi Run.":["The database setup is missing: open the supabase-esplora.sql file, paste it into Supabase (SQL Editor) and press Run.","Falta la configuración de la base de datos: abre el archivo supabase-esplora.sql, pégalo en Supabase (SQL Editor) y pulsa Run.","La configuration de la base de données manque : ouvrez le fichier supabase-esplora.sql, collez-le dans Supabase (SQL Editor) et appuyez sur Run.","缺少数据库配置：打开 supabase-esplora.sql 文件，粘贴到 Supabase（SQL Editor）并点击 Run。"],
+"La foto della ricetta sarà la copertina.":["The recipe photo will be the cover.","La foto de la receta será la portada.","La photo de la recette sera la couverture.","食谱照片将作为封面。"],
+"Senza foto la ricetta compare con uno sfondo colorato.":["Without a photo the recipe appears with a colored background.","Sin foto, la receta aparece con un fondo de color.","Sans photo, la recette apparaît sur un fond coloré.","没有照片时，食谱会以彩色背景显示。"],
+"Chiunque potrà leggerla, ma nessuno potrà modificarla o commentarla.":["Anyone will be able to read it, but no one will be able to edit or comment on it.","Cualquiera podrá leerla, pero nadie podrá editarla ni comentarla.","Tout le monde pourra la lire, mais personne ne pourra la modifier ni la commenter.","任何人都可以阅读，但没有人能编辑或评论。"]};["en","es","fr","zh"].forEach(function(l,j){Object.keys(X).forEach(function(k){if(!DICT[l][k])DICT[l][k]=X[k][j]})})})();
+(function(){var X={"Tieni premuto un piatto per aggiungerlo a un gruppo, o un gruppo per eliminarlo.":["Press and hold a dish to add it to a group, or a group to delete it.","Mantén pulsado un plato para añadirlo a un grupo, o un grupo para eliminarlo.","Maintenez un plat pour l’ajouter à un groupe, ou un groupe pour le supprimer.","长按菜品可将其加入分组，长按分组可删除。"],
+"Nome del gruppo, per esempio primi":["Group name, for example starters","Nombre del grupo, por ejemplo primeros","Nom du groupe, par exemple entrées","分组名称，例如前菜"],
+"Eliminare il gruppo? I piatti restano nel menù, senza gruppo.":["Delete the group? The dishes stay in the menu, without a group.","¿Eliminar el grupo? Los platos permanecen en el menú, sin grupo.","Supprimer le groupe ? Les plats restent dans le menu, sans groupe.","要删除该分组吗？菜品会保留在菜单中，不属于任何分组。"],
+"Tolto dal gruppo.":["Removed from the group.","Quitado del grupo.","Retiré du groupe.","已移出分组。"]};["en","es","fr","zh"].forEach(function(l,j){Object.keys(X).forEach(function(k){if(!DICT[l][k])DICT[l][k]=X[k][j]})})})();
 function mkP(re,en,es,fr,zh){return[re,{en:en,es:es,fr:fr,zh:zh}]}
 function pl(n,a,b){return +n===1?a:b}
 var PATS=[
@@ -1224,10 +1265,10 @@ var sb=null,sbErr="",curUser=null,syncSt={s:"idle",t:0,m:""},pushT=null,pushSeq=
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 function cloudOn(){return !!(sb&&curUser)}
-function payloadObj(){return{recipes:recipes,groups:groups,shop:shop,dishes:dishes,profile:profile,plan:plan}}
-function hasData(){return !!(recipes.length||groups.length||dishes.length||planHas(plan)||(shop&&shop.entries&&shop.entries.length)||pfHas(profile))}
-function emptyData(){return{plan:planNorm(null),recipes:[],groups:[],dishes:[],shop:{entries:[],checked:{}},profile:JSON.parse(JSON.stringify(DEFPF))}}
-function pHas(p){return !!p&&!!((p.plan&&planHas(planNorm(p.plan)))||(p.recipes||[]).length||(p.groups||[]).length||(p.dishes||[]).length||((p.shop&&p.shop.entries)||[]).length||pfHas(p.profile))}
+function payloadObj(){return{recipes:recipes,groups:groups,shop:shop,dishes:dishes,profile:profile,plan:plan,dgroups:dgroups}}
+function hasData(){return !!(recipes.length||groups.length||dishes.length||dgroups.length||planHas(plan)||(shop&&shop.entries&&shop.entries.length)||pfHas(profile))}
+function emptyData(){return{dgroups:[],plan:planNorm(null),recipes:[],groups:[],dishes:[],shop:{entries:[],checked:{}},profile:JSON.parse(JSON.stringify(DEFPF))}}
+function pHas(p){return !!p&&!!((p.plan&&planHas(planNorm(p.plan)))||(p.dgroups&&p.dgroups.length)||(p.recipes||[]).length||(p.groups||[]).length||(p.dishes||[]).length||((p.shop&&p.shop.entries)||[]).length||pfHas(p.profile))}
 function syncText(){
   if(!cloudOn())return "Non attiva";
   if(syncSt.s==="syncing")return "Sincronizzazione in corso…";
@@ -1261,6 +1302,7 @@ function applyData(p){
   groups=Array.isArray(p.groups)?p.groups:[];
   dishes=Array.isArray(p.dishes)?p.dishes:[];
   plan=planNorm(p.plan);lsSet(PLK,plan);
+  dgroups=uniqNames(Array.isArray(p.dgroups)?p.dgroups:[]);lsSet(DGK,dgroups);
   shop=(p.shop&&Array.isArray(p.shop.entries))?{entries:p.shop.entries,checked:p.shop.checked||{}}:{entries:[],checked:{}};
   if(p.profile&&typeof p.profile==='object'){profile=Object.assign(JSON.parse(JSON.stringify(DEFPF)),p.profile);if(!profile.social)profile.social={};if(!profile.dieta)profile.dieta={};lsSet(PFK,profile)}
   saveLocal();persistGroups();persistShop();saveDishes();
@@ -1271,7 +1313,7 @@ function mergeData(a,b){
   function byId(x,y){var m={};(x||[]).concat(y||[]).forEach(function(i){if(!i||!i.id)return;var o=m[i.id];if(!o||(i.updated||0)>=(o.updated||0))m[i.id]=i});return Object.keys(m).map(function(k){return m[k]})}
   var g={},gl=[];((a.groups||[]).concat(b.groups||[])).forEach(function(n){var k=String(n).toLowerCase();if(n&&!g[k]){g[k]=1;gl.push(n)}});
   var sh=(b.shop&&b.shop.entries&&b.shop.entries.length)?b.shop:(a.shop||{entries:[],checked:{}});
-  return{plan:(((b.plan&&b.plan.u)||0)>=((a.plan&&a.plan.u)||0)&&planHas(planNorm(b.plan)))?b.plan:(planHas(planNorm(a.plan))?a.plan:(b.plan||a.plan)),recipes:byId(a.recipes,b.recipes),dishes:byId(a.dishes,b.dishes),groups:gl,shop:sh,profile:(pfHas(a.profile)?a.profile:(b.profile||a.profile))};
+  return{dgroups:uniqNames((a.dgroups||[]).concat(b.dgroups||[])),plan:(((b.plan&&b.plan.u)||0)>=((a.plan&&a.plan.u)||0)&&planHas(planNorm(b.plan)))?b.plan:(planHas(planNorm(a.plan))?a.plan:(b.plan||a.plan)),recipes:byId(a.recipes,b.recipes),dishes:byId(a.dishes,b.dishes),groups:gl,shop:sh,profile:(pfHas(a.profile)?a.profile:(b.profile||a.profile))};
 }
 async function cloudLoad(first){
   if(!cloudOn())return;
@@ -1371,7 +1413,7 @@ async function signOutNow(){
 }
 window.addEventListener("online",function(){if(cloudOn()&&lsGet(DIRK)==="1")queuePush(true)});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&cloudOn()&&lsGet(DIRK)!=="1"&&Date.now()-lastLoad>15000)cloudLoad(false)});
-function backupObj(){return{app:"quaderno-ricette",v:1,recipes:recipes,groups:groups,shop:shop,dishes:dishes,profile:profile,plan:plan}}
+function backupObj(){return{app:"quaderno-ricette",v:1,recipes:recipes,groups:groups,shop:shop,dishes:dishes,profile:profile,plan:plan,dgroups:dgroups}}
 function importBackup(txt){
   var o=JSON.parse(txt),rs=Array.isArray(o)?o:(o&&o.recipes);
   if(!Array.isArray(rs))throw new Error("x");
@@ -1387,6 +1429,7 @@ function importBackup(txt){
   if(o&&Array.isArray(o.dishes))o.dishes.forEach(function(d){if(!d||typeof d!=="object"||!d.id)return;var i=dishes.findIndex(function(x){return x.id===d.id});if(i<0){dishes.push(d);n++}else if((d.updated||0)>(dishes[i].updated||0)){dishes[i]=d;n++}});
   if(o&&o.profile&&typeof o.profile==="object"&&!pfHas(profile)&&pfHas(o.profile)){profile=Object.assign(JSON.parse(JSON.stringify(DEFPF)),o.profile);if(!profile.social)profile.social={};if(!profile.dieta)profile.dieta={};lsSet(PFK,profile)}
   if(o&&o.plan&&!planHas(plan)&&planHas(planNorm(o.plan))){plan=planNorm(o.plan);lsSet(PLK,plan);n++}
+  if(o&&Array.isArray(o.dgroups)){var dgn=dgroupNames().length;dgroups=uniqNames(dgroups.concat(o.dgroups));lsSet(DGK,dgroups);n+=Math.max(0,uniqNames(dgroups.concat(dishes.map(function(d){return d.group||""}))).length-dgn)}
   saveLocal();persistGroups();persistShop();saveDishes();queuePush(true);
   return n;
 }
@@ -1938,7 +1981,11 @@ var dview=false;
 function dmBody(d,confirm){
   var id=esc(d.id);
   if(confirm)return '<div class="pmh" data-nt>'+esc(d.title||"Senza nome")+'</div><div class="pmn">Eliminare questo piatto? Non si può annullare.</div><button class="pm pmx" data-act="dmdel" data-id="'+id+'">'+pmi("trash","r")+'<span class="pml">Elimina piatto</span></button><button class="pm" data-act="pmclose">'+pmi("x","g")+'<span class="pml">Annulla</span></button>';
-  return '<button class="pm" data-act="dmedit" data-id="'+id+'">'+pmi("edit","y")+'<span class="pml">Modifica</span></button><div class="pmd"></div><button class="pm pmx" data-act="dmdelask" data-id="'+id+'">'+pmi("trash","r")+'<span class="pml">Elimina piatto</span></button>';
+  var cg=(d.group||"").trim().toLowerCase(),gn=dgroupNames(),h='<button class="pm" data-act="dmedit" data-id="'+id+'">'+pmi("edit","y")+'<span class="pml">Modifica</span></button><div class="pmd"></div><div class="pmh">Aggiungi a un gruppo</div>';
+  if(!gn.length)h+='<div class="pmn">Non hai ancora gruppi. Creane uno con «+ Gruppo».</div>';
+  gn.forEach(function(g){h+='<button class="pm" data-act="dmset" data-id="'+id+'" data-g="'+esc(g)+'">'+pmi("folder","t")+'<span class="pml">'+esc(g)+'</span>'+(g.toLowerCase()===cg?'<span class="pmc">✓</span>':'')+'</button>'});
+  if(cg)h+='<button class="pm pmx" data-act="dmset" data-id="'+id+'" data-g="">'+pmi("unfolder","g")+'<span class="pml">Togli dal gruppo</span></button>';
+  return h+'<div class="pmd"></div><button class="pm pmx" data-act="dmdelask" data-id="'+id+'">'+pmi("trash","r")+'<span class="pml">Elimina piatto</span></button>';
 }
 function placeMenu(m,x,y){
   var vw=window.innerWidth,vh=window.innerHeight,w=m.offsetWidth,hh=m.offsetHeight;
@@ -2009,6 +2056,7 @@ function saveDishes(){lsSet(DK,dishes);queuePush()}
 function dishRows(){
   var q=(dq||"").trim().toLowerCase();
   var l=dishes.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)});
+  if(dgsel)l=l.filter(function(d){return (d.group||"").trim().toLowerCase()===dgsel.toLowerCase()});
   if(q)l=l.filter(function(d){return ((d.title||"")+" "+(d.desc||"")+" "+dishRecs(d).map(function(r){return r.title||""}).join(" ")).toLowerCase().indexOf(q)>=0});
   if(!l.length)return dishes.length?'<div class="empty">Nessun piatto trovato.</div>':'<div class="empty">Nessun piatto ancora. Tocca il pulsante + per segnare il primo.</div>';
   return l.map(function(d){var rs=dishRecs(d),nr=rs.length,al=alsOn()?dishAl(d):[],sub=d.desc&&d.desc.trim()?esc(d.desc.replace(/\s+/g," ")):(nr?esc(rs.map(function(r){return r.title||"Senza nome"}).join(", ")):"Nessuna descrizione");return '<button class="row" data-act="dopen" data-id="'+esc(d.id)+'">'+avatar(d)+'<span class="rtx"><span class="rline"><span class="rt">'+esc(d.title||"Senza nome")+'</span><span class="rs">'+(nr?nr+(nr===1?" ricetta":" ricette"):"")+'</span></span><span class="rline"><span class="rsub'+((d.desc&&d.desc.trim())||nr?"":" ui")+'">'+sub+'</span>'+(al.length?'<span class="alb" aria-label="Allergeni">'+alBadges(al)+'</span>':'')+'</span></span></button>'}).join("");
@@ -2018,7 +2066,7 @@ function menuHTML(){
   seg='<div class="mseg" role="tablist" aria-label="Sezioni del menù"><button type="button" role="tab" class="'+(wk?"":"on")+'" aria-selected="'+(!wk)+'" data-act="mtab" data-m="dishes">Piatti</button><button type="button" role="tab" class="'+(wk?"on":"")+'" aria-selected="'+wk+'" data-act="mtab" data-m="week">Settimana</button></div>',
   hd='<div class="hdr"><h2 class="tfx"><span>Menù</span>'+hog("menu")+'</h2></div>';
   if(wk)return '<div class="sheet"><div class="top">'+hd+seg+'</div>'+weekHTML()+'</div>';
-  return '<div class="sheet"><div class="top">'+hd+seg+'<input id="dsearch" type="search" placeholder="Cerca un piatto" aria-label="Cerca un piatto" value="'+esc(dq)+'"></div><div id="drows">'+dishRows()+'</div></div>';
+  return '<div class="sheet"><div class="top">'+hd+seg+'<input id="dsearch" type="search" placeholder="Cerca un piatto" aria-label="Cerca un piatto" value="'+esc(dq)+'">'+dgroupBarHTML()+'</div><div id="drows">'+dishRows()+'</div></div>';
 }
 var WINCL=(function(){try{return localStorage.getItem("ever-wincl")!=="0"}catch(e){return true}})();
 var QMAP={g:"g",gr:"g",grammi:"g",grammo:"g",kg:"kg",chili:"kg",chilo:"kg",ml:"ml",l:"l",lt:"l",litro:"l",litri:"l",cucchiaio:"cucchiai",cucchiai:"cucchiai",cucchiaino:"cucchiaini",cucchiaini:"cucchiaini",tazza:"tazze",tazze:"tazze",pz:"pezzi",pezzo:"pezzi",pezzi:"pezzi",spicchio:"spicchi",spicchi:"spicchi"};
@@ -2373,7 +2421,7 @@ function pshRender(){
     h='<div class="tmh"><h3>'+(pub?"Aggiorna su Esplora":"Pubblica su Esplora")+'</h3><button class="tmx" data-act="pshclose" aria-label="Chiudi">✕</button></div><p class="wsubt" data-nt>'+esc(r.title||"Senza nome")+'</p>';
     if(!MYP)h+='<label class="l" for="p-un">Scegli il tuo username</label><input id="p-un" type="text" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="per esempio nonna.lella"><p class="srnote">Da 3 a 20 caratteri: lettere minuscole, numeri, punto e trattino basso. Non si può cambiare.</p>';
     h+='<label class="l" for="p-ds">Descrizione (breve)</label><textarea id="p-ds" maxlength="200" rows="3" placeholder="Due righe per far venire fame">'+esc(pub?pub.descr:"")+'</textarea>'+
-      '<p class="srnote">'+(r.photo?'La foto della ricetta sarà la copertina.':'Senza foto la ricetta compare con uno sfondo colorato.')+' Chiunque potrà leggerla, ma nessuno potrà modificarla o commentarla.</p>'+
+      '<p class="srnote">'+(r.photo?'La foto della ricetta sarà la copertina.':'Senza foto la ricetta compare con uno sfondo colorato.')+'</p><p class="srnote">Chiunque potrà leggerla, ma nessuno potrà modificarla o commentarla.</p>'+
       '<div class="perr" id="p-err">'+esc(PSH.err)+'</div>'+
       '<button type="button" class="b p wide"'+(PSH.busy?" disabled":"")+' data-act="pshgo">'+(pub?"Aggiorna":"Pubblica")+'</button>'+
       (pub?'<button type="button" class="b d wide'+(PSH.unsure?" sure":"")+'" data-act="'+(PSH.unsure?"pshunok":"pshun")+'">'+(PSH.unsure?"Conferma: ritira da Esplora":"Ritira da Esplora")+'</button>':'');
@@ -2559,6 +2607,13 @@ document.addEventListener("click",function(e){
   if(a==="flt"){flt=el.dataset.f;render();return}
   if(a==="settings")return go("settings",true);
   if(a==="set"){var k2=el.dataset.k,v2=el.dataset.v;settings[k2]=(k2==="serv")?(parseInt(v2,10)||0):v2;saveSettings();applySettings();render();var lg0=$("#v-login");if(lg0&&lg0.className!=="hide")showLogin();return}
+  if(a==="dnewg"){addingDG=true;render();var dgi=$("#dg-new");if(dgi)dgi.focus();return}
+  if(a==="dgcancel"){addingDG=false;render();return}
+  if(a==="dgsave"){var dgn=(($("#dg-new")||{}).value||"").trim();if(!dgn){flash("Scrivi il nome del gruppo.");return}if(dgroupNames().some(function(x){return x.toLowerCase()===dgn.toLowerCase()})){flash("Questo gruppo esiste già.");return}dgroups.push(dgn);persistDG();addingDG=false;dhintUntil=Date.now()+6000;render();flash("Gruppo creato.");setTimeout(function(){var hh=document.querySelector("#v-menu .ghint");if(hh&&hh.parentNode&&Date.now()>=dhintUntil)hh.parentNode.removeChild(hh)},6100);return}
+  if(a==="dgsel"){dgsel=el.dataset.g||"";render();var dgc=document.querySelector("#v-menu .gch"),dcc=document.querySelector("#v-menu .gchip.on");if(dgc&&dcc){var dcr=dcc.getBoundingClientRect(),dgr=dgc.getBoundingClientRect();dgc.scrollTo({left:dgc.scrollLeft+(dcr.left-dgr.left)-(dgr.width-dcr.width)/2,behavior:"smooth"})}return}
+  if(a==="dgdelask"){showDGroupMenu(el.dataset.g,pmRect||{left:12,bottom:140},true);return}
+  if(a==="dgdel"){closeMenu();var dgd=(el.dataset.g||"").toLowerCase();dgroups=dgroups.filter(function(x){return x.toLowerCase()!==dgd});persistDG();dishes.forEach(function(d){if((d.group||"").trim().toLowerCase()===dgd)d.group=""});saveDishes();if(dgsel.toLowerCase()===dgd)dgsel="";render();flash("Gruppo eliminato.");return}
+  if(a==="dmset"){var dmd=dishes.find(function(x){return x.id===el.dataset.id});closeMenu();if(dmd){dmd.group=el.dataset.g||"";saveDishes();render();flash(dmd.group?"Aggiunto a «"+dmd.group+"».":"Tolto dal gruppo.")}return}
   if(a==="mtab"){mtab=el.dataset.m==="week"?"week":"dishes";try{localStorage.setItem(MTK,mtab)}catch(e){}wsure=false;render(false);fabUI();return}
   if(a==="wday"){wday=parseInt(el.dataset.i,10)||0;wsure=false;render(false);return}
   if(a==="wadd"){wOpen(el.dataset.s);return}
@@ -2605,7 +2660,7 @@ document.addEventListener("click",function(e){
   if(a==="bkimp"){var tx=($("#bk-text").value||"").trim();if(!tx){flash("Incolla prima il backup.");return}try{var n2=importBackup(tx);render(false);flash(n2?"Importati "+n2+(n2===1?" elemento.":" elementi."):"Niente di nuovo da importare.")}catch(x){flash("Il backup non è valido.")}return}
   if(a==="wipe0"){sure=true;render();return}
   if(a==="wipeno"){sure=false;render();return}
-  if(a==="wipe"){recipes=[];groups=[];dishes=[];plan=planNorm(null);lsSet(PLK,plan);saveDishes();shop={entries:[],checked:{}};saveLocal();persistGroups();persistShop();dropDraft();setOpen.wipe=false;sure=false;editing=newDraft();render(true);flash("Dati cancellati.");return}
+  if(a==="wipe"){recipes=[];groups=[];dishes=[];dgroups=[];lsSet(DGK,dgroups);plan=planNorm(null);lsSet(PLK,plan);saveDishes();shop={entries:[],checked:{}};saveLocal();persistGroups();persistShop();dropDraft();setOpen.wipe=false;sure=false;editing=newDraft();render(true);flash("Dati cancellati.");return}
   if(a==="phcam"){closeMenu();$("#ph-cam").click();return}
   if(a==="phlib"){closeMenu();$("#ph-lib").click();return}
   if(a==="phrm"){closeMenu();collect();editing.photo="";render(true);saveDraft();return}
@@ -2627,7 +2682,7 @@ document.addEventListener("click",function(e){
   if(a==="dphcam"){closeMenu();$("#dph-cam").click();return}
   if(a==="dphlib"){closeMenu();$("#dph-lib").click();return}
   if(a==="dphrm"){closeMenu();collectDish();dedit.photo="";$("#v-dish").innerHTML=dishHTML();return}
-  if(a==="dsave"){collectDish();var nm=(dedit.title||"").trim();if(!nm){flash("Dai un nome al piatto.");return}var od={id:dedit.id,title:nm,desc:(dedit.desc||"").trim(),photo:dedit.photo||"",rec:(dedit.rec||[]).filter(function(id){return recipes.some(function(r){return r.id===id})}),updated:Date.now()};var di=dishes.findIndex(function(x){return x.id===od.id});if(di<0)dishes.push(od);else dishes[di]=od;saveDishes();dedit=null;sure=false;go("menu");flash("Piatto salvato.");return}
+  if(a==="dsave"){collectDish();var nm=(dedit.title||"").trim();if(!nm){flash("Dai un nome al piatto.");return}var od={id:dedit.id,title:nm,desc:(dedit.desc||"").trim(),photo:dedit.photo||"",group:dedit.group||"",rec:(dedit.rec||[]).filter(function(id){return recipes.some(function(r){return r.id===id})}),updated:Date.now()};var di=dishes.findIndex(function(x){return x.id===od.id});if(di<0)dishes.push(od);else dishes[di]=od;saveDishes();dedit=null;sure=false;go("menu");flash("Piatto salvato.");return}
   if(a==="ddel0"){collectDish();sure=true;$("#v-dish").innerHTML=dishHTML();return}
   if(a==="dno"){sure=false;$("#v-dish").innerHTML=dishHTML();return}
   if(a==="ddel"){dishes=dishes.filter(function(x){return x.id!==dedit.id});saveDishes();dedit=null;sure=false;go("menu");flash("Piatto eliminato.");return}
@@ -2760,6 +2815,19 @@ new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.added
   if(n.id==="pmenu"){var r=n.getBoundingClientRect(),p=pmS||{x:r.left+r.width/2,y:r.top};
     n.style.transformOrigin=Math.max(0,Math.min(r.width,p.x-r.left))+"px "+Math.max(0,Math.min(r.height,p.y-r.top))+"px"}})})}).observe(document.body,{childList:true});
 var pmRect=null;
+function showDGroupMenu(g,rect,confirm){
+  closeMenu();pmRect=rect;
+  var h='<div class="pmh" data-nt>'+esc(g)+'</div>';
+  if(confirm)h+='<div class="pmn">Eliminare il gruppo? I piatti restano nel menù, senza gruppo.</div><button class="pm pmx" data-act="dgdel" data-g="'+esc(g)+'">'+pmi("trash","r")+'<span class="pml">Elimina gruppo</span></button><button class="pm" data-act="pmclose">'+pmi("x","g")+'<span class="pml">Annulla</span></button>';
+  else h+='<button class="pm pmx" data-act="dgdelask" data-g="'+esc(g)+'">'+pmi("trash","r")+'<span class="pml">Elimina gruppo…</span></button>';
+  var mask=document.createElement("div");mask.id="pmask";mask.setAttribute("data-act","pmclose");
+  var m=document.createElement("div");m.id="pmenu";m.setAttribute("role","menu");m.innerHTML=h;
+  document.body.appendChild(mask);document.body.appendChild(m);
+  var vw=window.innerWidth,w=m.offsetWidth;
+  m.style.left=Math.max(12,Math.min(vw-w-12,rect.left))+"px";
+  m.style.top=(rect.bottom+8)+"px";
+  if(!confirm){suppress=true;setTimeout(function(){suppress=false},450)}
+}
 function showGroupMenu(g,rect,confirm){
   closeMenu();pmRect=rect;
   var gl=g.toLowerCase(),cnt=recipes.filter(function(r){return (r.group||"").trim().toLowerCase()===gl}).length;
@@ -2776,10 +2844,10 @@ function showGroupMenu(g,rect,confirm){
 }
 document.addEventListener("pointerdown",function(e){
   var chip=e.target.closest&&e.target.closest(".gchip[data-g]");
-  if(!chip||!chip.dataset.g||view!=="list")return;
+  if(!chip||!chip.dataset.g||(chip.closest("#v-menu")?view!=="menu":view!=="list"))return;
   if(e.pointerType==="mouse"&&e.button!==0)return;
   pmS={x:e.clientX,y:e.clientY};clearTimeout(pmT);
-  pmT=setTimeout(function(){pmT=null;var r=chip.getBoundingClientRect();showGroupMenu(chip.dataset.g,{left:r.left,bottom:r.bottom},false)},450);
+  pmT=setTimeout(function(){pmT=null;var r=chip.getBoundingClientRect();(chip.closest("#v-menu")?showDGroupMenu:showGroupMenu)(chip.dataset.g,{left:r.left,bottom:r.bottom},false)},450);
 });
 function pmEnd(){if(pmT)holdOut(false);clearTimeout(pmT);pmT=null}
 document.addEventListener("pointerup",pmEnd);
