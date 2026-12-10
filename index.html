@@ -228,8 +228,9 @@ h2.tfx{display:flex;align-items:center;gap:10px;margin:0;font:600 34px/1.05 "Fra
 .hdr h2.tfx{justify-content:center;font:600 28px/1.05 "Fraunces Ever",ui-serif,"New York",Georgia,serif;-webkit-text-stroke:.026em currentColor;letter-spacing:-.005em;min-height:46px;overflow:visible}
 .hdr:has(.tfx){overflow:visible}
 .hdr .hog{margin:0}
-.head h2.tfx{justify-content:flex-start}
-.hog{display:inline-block;flex:none;width:2.1em;height:2.1em;margin:-.4em 0 -.4em;-webkit-text-stroke:0}
+.head h2.tfx{justify-content:center}
+.head:has(.tfx){justify-content:center}
+.hog{display:inline-block;flex:none;width:2.9em;height:2.9em;margin:-.5em 0 -.5em;-webkit-text-stroke:0}
 .hog svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgba(70,35,0,.28));transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .hog:active svg{transform:scale(1.14) rotate(-7deg)}
 /* ===== Menù: sezioni Piatti / Settimana ===== */
@@ -370,7 +371,7 @@ button.htag{border:0;background:rgba(231,182,2,.18);padding:3px 9px;border-radiu
 .top,.head:has(.tfx){position:relative;z-index:2;background:radial-gradient(130% 150% at 92% -25%,var(--bg1) 0%,transparent 62%),linear-gradient(180deg,color-mix(in srgb,var(--top) 88%,#fff) 0%,var(--top) 100%);border-bottom:0;border-radius:0 0 28px 28px;box-shadow:0 14px 26px -16px var(--bsh),inset 0 -1px 0 var(--sep)}
 .head:has(.tfx){margin:calc(-1*(env(safe-area-inset-top,0px) + 30px)) -16px 16px;padding:calc(env(safe-area-inset-top,0px) + 30px) 16px 14px}
 h2.tfx{filter:drop-shadow(0 3px 4px var(--tsh))}
-h2.tfx>span:first-child{background:linear-gradient(180deg,var(--tg1) 8%,var(--tg2) 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.026em var(--tgs)}
+h2.tfx>span:first-child{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);-webkit-text-fill-color:var(--ink);-webkit-text-stroke:.026em var(--ink)}
 h2.brand{filter:drop-shadow(0 3px 4px var(--tsh))}
 .wm{background:linear-gradient(180deg,var(--tg1) 8%,var(--tg2) 96%)}
 /* ===== Scheda ricetta colorata e pillole degli ingredienti ===== */
@@ -866,14 +867,63 @@ html.sa #tabbar.off~#tmpills{bottom:calc(22px + max(6px,env(safe-area-inset-bott
 .b.shr svg{color:var(--accent);flex:0 0 auto}
 /* ===== Animazioni brevi ===== */
 button,.tb,[data-act]{touch-action:manipulation}
-.tb.on svg{animation:tbpop .42s cubic-bezier(.34,1.56,.64,1)}
-@keyframes tbpop{0%{transform:scale(.78)}100%{transform:scale(1)}}
+.tb.hop svg{animation:tbhop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tbhop{0%{transform:translateY(2px) scale(.75) rotate(0)}38%{transform:translateY(-6px) scale(1.18) rotate(-9deg)}68%{transform:translateY(1px) scale(.97) rotate(5deg)}100%{transform:none}}
+.tb svg{overflow:visible}
+.tb[data-t="shop"] .spd{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+.tb[data-t="shop"].hop svg{animation:cartin .9s cubic-bezier(.22,.9,.3,1)}
+.tb[data-t="shop"].hop .spd{animation:spdl .9s ease-out}
+@keyframes cartin{0%{transform:translateX(-56px) rotate(-6deg);opacity:0}18%{opacity:1}68%{transform:translateX(4px) rotate(6deg)}86%{transform:translateX(-1.5px) rotate(-1.5deg)}100%{transform:none}}
+@keyframes spdl{0%{opacity:0;transform:scaleX(.3)}18%{opacity:1;transform:scaleX(1.05)}62%{opacity:.95;transform:scaleX(1.25)}100%{opacity:0;transform:scaleX(.4)}}
+.tb[data-t="search"] .ndl{transform-box:view-box;transform-origin:12px 12px}
+.tb[data-t="search"].hop svg{animation:cmpb .7s cubic-bezier(.3,.8,.4,1)}
+.tb[data-t="search"].hop .ndl{animation:ndls .8s cubic-bezier(.25,.7,.3,1)}
+@keyframes cmpb{0%{transform:translateY(2px) scale(.85)}32%{transform:translateY(-9px) scale(1.08)}58%{transform:translateY(0) scale(.96)}78%{transform:translateY(-3px) scale(1.02)}100%{transform:none}}
+@keyframes ndls{0%{transform:rotate(0)}72%{transform:rotate(378deg)}100%{transform:rotate(360deg)}}
+.tb[data-t="list"] .bkc{transform-box:view-box;transform-origin:4px 12px}
+.tb[data-t="list"] .bkp{opacity:0}
+.tb[data-t="list"] .wr{stroke-dasharray:1;stroke-dashoffset:1;stroke-width:1.3}
+.tb[data-t="list"].hop svg{animation:bkb 1s linear}
+.tb[data-t="list"].hop .bkp{animation:bkp 1s linear}
+.tb[data-t="list"].hop .bkc{animation:bkc 1s ease-in-out}
+.tb[data-t="list"].hop .w1{animation:bkw1 1s linear}
+.tb[data-t="list"].hop .w2{animation:bkw2 1s linear}
+@keyframes bkb{0%{transform:translateY(2px) scale(.85);animation-timing-function:cubic-bezier(.3,.8,.4,1)}16%{transform:translateY(-7px) scale(1.08);animation-timing-function:ease-in}32%{transform:translateY(0) scale(.97);animation-timing-function:ease-out}42%{transform:translateY(-2px) scale(1.01)}52%,100%{transform:none}}
+@keyframes bkp{0%,90%{opacity:1}94%,100%{opacity:0}}
+@keyframes bkc{0%{transform:scaleX(1)}24%,58%{transform:scaleX(-1)}84%,100%{transform:scaleX(1)}}
+@keyframes bkw1{0%,20%{stroke-dashoffset:1;opacity:1}36%,52%{stroke-dashoffset:0;opacity:1}58%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes bkw2{0%,32%{stroke-dashoffset:1;opacity:1}46%,52%{stroke-dashoffset:0;opacity:1}58%,100%{stroke-dashoffset:0;opacity:0}}
+.tb[data-t="settings"] .tl1{stroke-dasharray:9 40}
+.tb[data-t="settings"] .tr1{stroke-dasharray:3 40}
+.tb[data-t="settings"] .tl2{stroke-dasharray:3 40}
+.tb[data-t="settings"] .tr2{stroke-dasharray:9 40}
+.tb[data-t="settings"].hop .tl1{animation:mtl1 .85s cubic-bezier(.45,.05,.3,1)}
+.tb[data-t="settings"].hop .tr1{animation:mtr1 .85s cubic-bezier(.45,.05,.3,1)}
+.tb[data-t="settings"].hop .tl2{animation:mtl2 .85s cubic-bezier(.45,.05,.3,1)}
+.tb[data-t="settings"].hop .tr2{animation:mtr2 .85s cubic-bezier(.45,.05,.3,1)}
+@keyframes mtl1{0%{stroke-dasharray:9 40}32%{stroke-dasharray:1 40}66%{stroke-dasharray:12 40}100%{stroke-dasharray:9 40}}
+@keyframes mtr1{0%{stroke-dasharray:3 40}32%{stroke-dasharray:11 40}66%{stroke-dasharray:0 40}100%{stroke-dasharray:3 40}}
+@keyframes mtl2{0%{stroke-dasharray:3 40}32%{stroke-dasharray:11 40}66%{stroke-dasharray:0 40}100%{stroke-dasharray:3 40}}
+@keyframes mtr2{0%{stroke-dasharray:9 40}32%{stroke-dasharray:1 40}66%{stroke-dasharray:12 40}100%{stroke-dasharray:9 40}}
+.tb[data-t="settings"].hop .k1{animation:mxa .85s cubic-bezier(.45,.05,.3,1)}
+.tb[data-t="settings"].hop .k2{animation:mxb .85s cubic-bezier(.45,.05,.3,1)}
+@keyframes mxa{0%{transform:translateX(0)}32%{transform:translateX(-8px)}66%{transform:translateX(3px)}100%{transform:translateX(0)}}
+@keyframes mxb{0%{transform:translateX(0)}32%{transform:translateX(8px)}66%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+.tb[data-t="menu"] .hp{transform-box:view-box;transform-origin:12px 9.5px}
+.tb[data-t="menu"] .hb{transform-box:view-box;transform-origin:12px 20.5px}
+.tb[data-t="menu"].hop svg{animation:none}
+.tb[data-t="menu"].hop .hp{animation:hatp .85s linear}
+.tb[data-t="menu"].hop .hb{animation:hatb .85s ease-out}
+@keyframes hatp{0%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(.2,.7,.3,1)}42%{transform:translateY(-8px) rotate(200deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}76%{transform:translateY(0) rotate(360deg);animation-timing-function:ease-out}88%{transform:translateY(1px) rotate(360deg);animation-timing-function:ease-out}100%{transform:none}}
+@keyframes hatb{0%,74%{transform:scaleY(1)}80%{transform:scaleY(.84)}92%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
+.hog.hogo svg{animation:hogo .6s cubic-bezier(.34,1.56,.64,1);transform-origin:50% 85%}
+@keyframes hogo{0%{transform:scale(.8) rotate(-12deg) translateY(4px)}40%{transform:scale(1.14) rotate(7deg) translateY(-8px)}70%{transform:scale(.98) rotate(-3deg)}100%{transform:none}}
 #fab{transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .18s}
 #tmsh .tmcard{transition:transform .4s cubic-bezier(.22,1.1,.36,1)}
 .tmpill.in{animation:pillin .42s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes pillin{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
 .tmpill.ring{animation:tmpulse 1s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.tb.on svg,.tmpill.in{animation:none}#fab,#tmsh .tmcard{transition-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.tb.hop svg,.tb[data-t="shop"].hop svg,.tb[data-t="shop"].hop .spd,.tb[data-t="menu"].hop .hp,.tb[data-t="menu"].hop .hb,.tb[data-t="settings"].hop .k1,.tb[data-t="settings"].hop .k2,.tb[data-t="settings"].hop .tl1,.tb[data-t="settings"].hop .tr1,.tb[data-t="settings"].hop .tl2,.tb[data-t="settings"].hop .tr2,.tb[data-t="list"].hop svg,.tb[data-t="list"].hop .bkc,.tb[data-t="list"].hop .bkp,.tb[data-t="list"].hop .wr,.tb[data-t="search"].hop svg,.tb[data-t="search"].hop .ndl,.hog.hogo svg,.tmpill.in{animation:none}#fab,#tmsh .tmcard{transition-duration:.01s}}
 .srow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .srow .l{margin-bottom:6px}
 .sm{display:inline-flex;background:var(--sbg);border-radius:99px;padding:3px;margin-bottom:6px;flex:0 0 auto}
@@ -904,7 +954,7 @@ button,.tb,[data-act]{touch-action:manipulation}
 <section class="view grid" id="v-prof" aria-label="Profilo"></section>
 <section class="view grid" id="v-sp" aria-label="Impostazioni"></section>
 <div id="v-login"><div class="lg lgload"><div class="lgmid"><img class="lgimg" src="" alt="Ever"><div class="lgspin" role="status" aria-label="Controllo l’accesso…"></div></div></div></div>
-<nav id="tabbar" class="off" aria-label="Sezioni"><span id="tabind"></span><button class="tb on" data-act="tabgo" data-t="list" aria-label="Ricette"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7"/></svg><span>Ricette</span></button><button class="tb" data-act="tabgo" data-t="menu" aria-label="Menù"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 1.5-3 4-3 7 0 2 1 3 3 3v8"/></svg><span>Menù</span></button><button class="tb" data-act="tabgo" data-t="shop" aria-label="Spesa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/></svg><span>Spesa</span></button><button class="tb" data-act="tabgo" data-t="search" aria-label="Esplora"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z"/></svg><span>Esplora</span></button><button class="tb" data-act="tabgo" data-t="settings" aria-label="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Impostazioni</span></button></nav>
+<nav id="tabbar" class="off" aria-label="Sezioni"><span id="tabind"></span><button class="tb on" data-act="tabgo" data-t="list" aria-label="Ricette"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="bkp"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path class="wr w1" pathLength="1" d="M8.8 9.8l1.7-1.9 1.4 1.9 1.4-1.9 1.4 1.9 1.4-1.9"/><path class="wr w2" pathLength="1" d="M8.8 14.2l1.7-1.9 1.4 1.9 1.2-1.5"/></g><path d="M4 21.5V5.5"/><g class="bkc"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M9 8h7"/></g></svg><span>Ricette</span></button><button class="tb" data-act="tabgo" data-t="menu" aria-label="Menù"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="hp"><path d="M7.4 14.6C4.9 14 3.5 12 3.5 9.9c0-2.4 1.9-4.3 4.2-4.4C8.5 3.9 10 3 12 3s3.5.9 4.3 2.5c2.3.1 4.2 2 4.2 4.4 0 2.1-1.4 4.1-3.9 4.7"/></g><g class="hb"><path d="M7.4 14.6h9.2V19a1.5 1.5 0 0 1-1.5 1.5H8.9A1.5 1.5 0 0 1 7.4 19z"/></g></svg><span>Menù</span></button><button class="tb" data-act="tabgo" data-t="shop" aria-label="Spesa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="spd"><path d="M-10 7.5h8M-15 11.5h13M-10 15.5h8"/></g><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/></svg><span>Spesa</span></button><button class="tb" data-act="tabgo" data-t="search" aria-label="Esplora"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><g class="ndl"><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z"/></g></svg><span>Esplora</span></button><button class="tb" data-act="tabgo" data-t="settings" aria-label="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="tl1" d="M4 7H20"/><path class="tr1" d="M20 7H4"/><path class="tl2" d="M4 17H20"/><path class="tr2" d="M20 17H4"/><circle class="k1" cx="15" cy="7" r="2"/><circle class="k2" cx="9" cy="17" r="2"/></svg><span>Impostazioni</span></button></nav>
 <button id="fab" class="off" data-act="new" aria-label="Nuova ricetta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div id="tmpills"></div>
 <div id="psh" class="off" role="dialog" aria-label="Pubblica su Esplora"><div class="tmbk" data-act="pshclose"></div><div class="tmcard" id="pshcard"></div></div>
@@ -2218,8 +2268,17 @@ function render(withForm){
 }
 function setPage(i,smooth){var p=$("#pager");p.scrollTo({left:i*p.clientWidth,behavior:smooth?"smooth":"auto"})}
 function fabUI(p){var f=$("#fab");if(!f)return;if(p===undefined)p=TABS.indexOf(tab);var n=Math.round(p),show=TABS.indexOf(view)>=0&&n<=1&&Math.abs(p-n)<.4&&!(n===1&&mtab==="week");f.classList.toggle("off",!show);if(show){f.setAttribute("data-act",n===1?"dnew":"new");f.setAttribute("aria-label",n===1?"Nuovo piatto":"Nuova ricetta")}}
+var tbLast=-1,tbHopT=0;
+function tabHop(i){
+  var b=document.querySelectorAll(".tb")[i],pg=$("#pager"),v=pg&&pg.children[i],h=v&&v.querySelector(".hog");
+  [].forEach.call(document.querySelectorAll(".tb.hop,.hog.hogo"),function(e){e.classList.remove("hop","hogo")});
+  void document.body.offsetWidth;
+  if(b)b.classList.add("hop");if(h)h.classList.add("hogo");
+  clearTimeout(tbHopT);tbHopT=setTimeout(function(){if(b)b.classList.remove("hop");if(h)h.classList.remove("hogo")},1500);
+}
 function tabUI(p){
   fabUI(p);
+  var ni=Math.round(p);if(ni!==tbLast){if(tbLast>=0)tabHop(ni);tbLast=ni}
   var ind=$("#tabind");if(ind)ind.style.transform="translateX("+(p*100)+"%)";
   var i=Math.round(p);[].forEach.call(document.querySelectorAll(".tb"),function(b,k){b.classList.toggle("on",k===i)});
 }
