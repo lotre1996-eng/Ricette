@@ -642,7 +642,7 @@ ul.ingr .alb{margin-left:7px}
 .ingw{border:1px solid var(--sep);border-radius:16px;background:var(--rc);margin-bottom:8px;overflow:hidden}
 .ingh{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:11px 12px;font:600 15px/1.2 var(--sf);color:var(--ink);cursor:pointer}
 .ingh .ht{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ingh .ht.empty{color:var(--soft);font-weight:500}
+.ingh .ht.empty{color:var(--soft);font-weight:500;margin:0;text-align:left}
 .ingh .chv{transform:rotate(90deg)}
 .ingw.c .ingh .chv{transform:rotate(0)}
 .ingb{display:grid;grid-template-rows:1fr;transition:grid-template-rows .25s ease}
@@ -850,6 +850,8 @@ html.sa #tabbar.off~#tmpills{bottom:calc(22px + max(6px,env(safe-area-inset-bott
 .tmcb{display:flex;gap:6px;flex:0 0 auto}
 .tmcb .b{padding:9px 12px;font-size:14px}
 .tmlab{width:100%;margin:10px 0 0;font-size:16px}
+#search:not(:placeholder-shown),#dsearch:not(:placeholder-shown),#psearch:not(:placeholder-shown),#sr-q:not(:placeholder-shown){padding-right:42px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><circle cx='10' cy='10' r='10' fill='%238E8E93'/><path d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='white' stroke-width='1.8' stroke-linecap='round'/></svg>");background-repeat:no-repeat,no-repeat;background-position:14px center,right 12px center;background-size:16px,20px}
+#w-q:not(:placeholder-shown){padding-right:42px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><circle cx='10' cy='10' r='10' fill='%238E8E93'/><path d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='white' stroke-width='1.8' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;background-size:20px}
 .pmd{height:1px;margin:6px 10px;background:var(--sep)}
 #pmenu{max-height:64vh;border-radius:22px;padding:8px;min-width:200px;max-width:250px;box-shadow:0 18px 48px rgba(0,0,0,.22)}
 #pmenu button.pm{border-radius:14px;padding:11px 14px}
@@ -909,13 +911,15 @@ button,.tb,[data-act]{touch-action:manipulation}
 .tb[data-t="settings"].hop .k2{animation:mxb .85s cubic-bezier(.45,.05,.3,1)}
 @keyframes mxa{0%{transform:translateX(0)}32%{transform:translateX(-8px)}66%{transform:translateX(3px)}100%{transform:translateX(0)}}
 @keyframes mxb{0%{transform:translateX(0)}32%{transform:translateX(8px)}66%{transform:translateX(-3px)}100%{transform:translateX(0)}}
-.tb[data-t="menu"] .hp{transform-box:view-box;transform-origin:12px 9.5px}
-.tb[data-t="menu"] .hb{transform-box:view-box;transform-origin:12px 20.5px}
+.tb[data-t="menu"] .hw{transform-box:view-box;transform-origin:12px 20.5px}
+.tb[data-t="menu"] .hr{transform-box:view-box;transform-origin:12px 9px}
 .tb[data-t="menu"].hop svg{animation:none}
-.tb[data-t="menu"].hop .hp{animation:hatp .85s linear}
-.tb[data-t="menu"].hop .hb{animation:hatb .85s ease-out}
-@keyframes hatp{0%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(.2,.7,.3,1)}42%{transform:translateY(-8px) rotate(200deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}76%{transform:translateY(0) rotate(360deg);animation-timing-function:ease-out}88%{transform:translateY(1px) rotate(360deg);animation-timing-function:ease-out}100%{transform:none}}
-@keyframes hatb{0%,74%{transform:scaleY(1)}80%{transform:scaleY(.84)}92%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
+.tb[data-t="menu"].hop .hp{animation:hatu .9s linear}
+.tb[data-t="menu"].hop .hr{animation:hatr .9s linear}
+.tb[data-t="menu"].hop .hw{animation:hatw .9s linear}
+@keyframes hatu{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.3,1)}36%{transform:translateY(-8px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}66%,100%{transform:translateY(0)}}
+@keyframes hatr{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.45,0,.35,1)}62%,100%{transform:rotate(360deg)}}
+@keyframes hatw{0%,66%{transform:scale(1,1);animation-timing-function:ease-out}76%{transform:scale(1.06,.88);animation-timing-function:ease-in-out}90%{transform:scale(.99,1.02)}100%{transform:scale(1,1)}}
 .hog.hogo svg{animation:hogo .6s cubic-bezier(.34,1.56,.64,1);transform-origin:50% 85%}
 @keyframes hogo{0%{transform:scale(.8) rotate(-12deg) translateY(4px)}40%{transform:scale(1.14) rotate(7deg) translateY(-8px)}70%{transform:scale(.98) rotate(-3deg)}100%{transform:none}}
 #fab{transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .18s}
@@ -923,7 +927,7 @@ button,.tb,[data-act]{touch-action:manipulation}
 .tmpill.in{animation:pillin .42s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes pillin{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
 .tmpill.ring{animation:tmpulse 1s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.tb.hop svg,.tb[data-t="shop"].hop svg,.tb[data-t="shop"].hop .spd,.tb[data-t="menu"].hop .hp,.tb[data-t="menu"].hop .hb,.tb[data-t="settings"].hop .k1,.tb[data-t="settings"].hop .k2,.tb[data-t="settings"].hop .tl1,.tb[data-t="settings"].hop .tr1,.tb[data-t="settings"].hop .tl2,.tb[data-t="settings"].hop .tr2,.tb[data-t="list"].hop svg,.tb[data-t="list"].hop .bkc,.tb[data-t="list"].hop .bkp,.tb[data-t="list"].hop .wr,.tb[data-t="search"].hop svg,.tb[data-t="search"].hop .ndl,.hog.hogo svg,.tmpill.in{animation:none}#fab,#tmsh .tmcard{transition-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.tb.hop svg,.tb[data-t="shop"].hop svg,.tb[data-t="shop"].hop .spd,.tb[data-t="menu"].hop .hp,.tb[data-t="menu"].hop .hr,.tb[data-t="menu"].hop .hw,.tb[data-t="settings"].hop .k1,.tb[data-t="settings"].hop .k2,.tb[data-t="settings"].hop .tl1,.tb[data-t="settings"].hop .tr1,.tb[data-t="settings"].hop .tl2,.tb[data-t="settings"].hop .tr2,.tb[data-t="list"].hop svg,.tb[data-t="list"].hop .bkc,.tb[data-t="list"].hop .bkp,.tb[data-t="list"].hop .wr,.tb[data-t="search"].hop svg,.tb[data-t="search"].hop .ndl,.hog.hogo svg,.tmpill.in{animation:none}#fab,#tmsh .tmcard{transition-duration:.01s}}
 .srow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .srow .l{margin-bottom:6px}
 .sm{display:inline-flex;background:var(--sbg);border-radius:99px;padding:3px;margin-bottom:6px;flex:0 0 auto}
@@ -954,7 +958,7 @@ button,.tb,[data-act]{touch-action:manipulation}
 <section class="view grid" id="v-prof" aria-label="Profilo"></section>
 <section class="view grid" id="v-sp" aria-label="Impostazioni"></section>
 <div id="v-login"><div class="lg lgload"><div class="lgmid"><img class="lgimg" src="" alt="Ever"><div class="lgspin" role="status" aria-label="Controllo l’accesso…"></div></div></div></div>
-<nav id="tabbar" class="off" aria-label="Sezioni"><span id="tabind"></span><button class="tb on" data-act="tabgo" data-t="list" aria-label="Ricette"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="bkp"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path class="wr w1" pathLength="1" d="M8.8 9.8l1.7-1.9 1.4 1.9 1.4-1.9 1.4 1.9 1.4-1.9"/><path class="wr w2" pathLength="1" d="M8.8 14.2l1.7-1.9 1.4 1.9 1.2-1.5"/></g><path d="M4 21.5V5.5"/><g class="bkc"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M9 8h7"/></g></svg><span>Ricette</span></button><button class="tb" data-act="tabgo" data-t="menu" aria-label="Menù"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="hp"><path d="M7.4 14.6C4.9 14 3.5 12 3.5 9.9c0-2.4 1.9-4.3 4.2-4.4C8.5 3.9 10 3 12 3s3.5.9 4.3 2.5c2.3.1 4.2 2 4.2 4.4 0 2.1-1.4 4.1-3.9 4.7"/></g><g class="hb"><path d="M7.4 14.6h9.2V19a1.5 1.5 0 0 1-1.5 1.5H8.9A1.5 1.5 0 0 1 7.4 19z"/></g></svg><span>Menù</span></button><button class="tb" data-act="tabgo" data-t="shop" aria-label="Spesa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="spd"><path d="M-10 7.5h8M-15 11.5h13M-10 15.5h8"/></g><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/></svg><span>Spesa</span></button><button class="tb" data-act="tabgo" data-t="search" aria-label="Esplora"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><g class="ndl"><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z"/></g></svg><span>Esplora</span></button><button class="tb" data-act="tabgo" data-t="settings" aria-label="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="tl1" d="M4 7H20"/><path class="tr1" d="M20 7H4"/><path class="tl2" d="M4 17H20"/><path class="tr2" d="M20 17H4"/><circle class="k1" cx="15" cy="7" r="2"/><circle class="k2" cx="9" cy="17" r="2"/></svg><span>Impostazioni</span></button></nav>
+<nav id="tabbar" class="off" aria-label="Sezioni"><span id="tabind"></span><button class="tb on" data-act="tabgo" data-t="list" aria-label="Ricette"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="bkp"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path class="wr w1" pathLength="1" d="M8.8 9.8l1.7-1.9 1.4 1.9 1.4-1.9 1.4 1.9 1.4-1.9"/><path class="wr w2" pathLength="1" d="M8.8 14.2l1.7-1.9 1.4 1.9 1.2-1.5"/></g><path d="M4 21.5V5.5"/><g class="bkc"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M9 8h7"/></g></svg><span>Ricette</span></button><button class="tb" data-act="tabgo" data-t="menu" aria-label="Menù"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="hw"><g class="hp"><g class="hr"><path d="M7.4 14.6C4.9 14 3.5 12 3.5 9.9c0-2.4 1.9-4.3 4.2-4.4C8.5 3.9 10 3 12 3s3.5.9 4.3 2.5c2.3.1 4.2 2 4.2 4.4 0 2.1-1.4 4.1-3.9 4.7"/></g></g><g class="hb"><path d="M7.4 14.6h9.2V19a1.5 1.5 0 0 1-1.5 1.5H8.9A1.5 1.5 0 0 1 7.4 19z"/></g></g></svg><span>Menù</span></button><button class="tb" data-act="tabgo" data-t="shop" aria-label="Spesa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="spd"><path d="M-10 7.5h8M-15 11.5h13M-10 15.5h8"/></g><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/></svg><span>Spesa</span></button><button class="tb" data-act="tabgo" data-t="search" aria-label="Esplora"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><g class="ndl"><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5z"/></g></svg><span>Esplora</span></button><button class="tb" data-act="tabgo" data-t="settings" aria-label="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="tl1" d="M4 7H20"/><path class="tr1" d="M20 7H4"/><path class="tl2" d="M4 17H20"/><path class="tr2" d="M20 17H4"/><circle class="k1" cx="15" cy="7" r="2"/><circle class="k2" cx="9" cy="17" r="2"/></svg><span>Impostazioni</span></button></nav>
 <button id="fab" class="off" data-act="new" aria-label="Nuova ricetta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <div id="tmpills"></div>
 <div id="psh" class="off" role="dialog" aria-label="Pubblica su Esplora"><div class="tmbk" data-act="pshclose"></div><div class="tmcard" id="pshcard"></div></div>
@@ -2542,6 +2546,7 @@ async function exSaveProf(){
     MYP.display_name=dn;MYP.bio=bio;EX.prof[curUser.id]=MYP;pshClose();render(false);flash("Profilo aggiornato.");
   }catch(e){pshErr("Non sono riuscito a salvare. Riprova.")}
 }
+document.addEventListener("click",function(e){var t=e.target;if(!t||t.tagName!=="INPUT"||t.type!=="search"||!t.value)return;var r=t.getBoundingClientRect();if(e.clientX<r.right-46)return;t.value="";t.dispatchEvent(new Event("input",{bubbles:true}));t.focus()});
 var UNSYNC=false;
 async function exSyncUn(quiet){
   if(!sb||!curUser||!MYP||UNSYNC)return;
