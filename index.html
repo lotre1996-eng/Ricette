@@ -332,6 +332,8 @@ h2.tfx{display:flex;align-items:center;gap:10px;margin:0;font:600 34px/1.05 "Fra
 .pcap{padding:11px 14px 14px}
 .pcb{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:400 15px/1.4 var(--sf);cursor:pointer}
 .pcb b{font-weight:700}
+.htag{font-weight:700;color:var(--ink)}
+button.htag{border:0;background:rgba(231,182,2,.18);padding:3px 9px;border-radius:99px;margin:0 2px 2px 0;font:700 13px/1.2 var(--sf);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dwho{display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .dcapt{margin:0 0 12px;line-height:1.45}
 .pubbadge{margin:-4px 0 10px}
@@ -2237,6 +2239,8 @@ function exThumb(src,S){
 }
 function exAv(p,big){var n=(p&&p.username)||"?";return p&&p.avatar?'<img class="pav'+(big?' big':'')+'" src="'+esc(p.avatar)+'" alt="">':'<span class="pav pavl'+(big?' big':'')+'" aria-hidden="true">'+esc(n.charAt(0).toUpperCase())+'</span>'}
 function exDate(iso){try{return new Date(iso).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(e){return ""}}
+function exHt(t,click){return esc(t||"").replace(/(^|\s)(#[\p{L}\p{N}_]{2,30})/gu,function(m,a,h){return a+(click?'<button type="button" class="htag" data-act="extag" data-t="'+h+'">'+h+'</button>':'<span class="htag">'+h+'</span>')})}
+function exProfUn(){return String((profile&&profile.username)||"").replace(/^@/,"").trim().toLowerCase()}
 function exDisplayName(){return (((profile&&profile.nome)||"")+" "+(((profile&&profile.cognome)||"").charAt(0)?profile.cognome.charAt(0)+".":"")).trim().slice(0,40)}
 function exProfiles(ids){
   var miss=[];ids.forEach(function(i){if(i&&!EX.prof[i]&&miss.indexOf(i)<0)miss.push(i)});
@@ -2253,6 +2257,7 @@ async function exInit(){
     var p=await sb.from("public_recipes").select("recipe_id,descr,updated_at").eq("user_id",uid);PUB={};((p&&p.data)||[]).forEach(function(x){PUB[x.recipe_id]={descr:x.descr||"",u:x.updated_at}});
   }catch(e){}
   EXREADY=true;EX.uid=uid;
+  exSyncUn(true);
 }
 function exEnsure(){if(!sb||!curUser)return Promise.resolve();if(EXREADY)return Promise.resolve();return EXP||(EXP=exInit().then(function(){EXP=null}))}
 function exOpen(){
@@ -2264,6 +2269,7 @@ function exLoad(more){
   if(!sb){EX.state="err";EX.err="Il collegamento al database non è attivo, quindi Esplora non è disponibile.";srUpdate();return}
   if(navigator.onLine===false){EX.state="err";EX.err="Serve la connessione a internet.";srUpdate();return}
   var tab=EX.tab,tok=++EX.tok;
+  if(tab==="web"){srUpdate();return}
   if((tab==="follow"||tab==="mine")&&!curUser){EX.state="login";srUpdate();return}
   var ids=Object.keys(FOL);
   if(tab==="follow"&&!ids.length){EX.items=[];EX.more=false;EX.state="done";EX.loaded=true;srUpdate();return}
@@ -2291,9 +2297,17 @@ function exPost(it){
   return '<article class="post rc rc'+tintIdx(it)+'"><header class="phd"><button type="button" class="pwhoB" data-act="exprof" data-u="'+esc(it.user_id)+'">'+exAv(p)+'<span class="pwho"><b data-nt>@'+esc(p.username||"utente")+'</b><span>'+exDate(it.created_at)+'</span></span></button>'+
     ((!me&&!fol)?'<button type="button" class="pfol" data-act="exfol" data-u="'+esc(it.user_id)+'">Segui</button>':'')+'</header>'+
     '<button type="button" class="pimg" data-act="exopen" data-id="'+esc(it.id)+'" aria-label="Apri la ricetta">'+img+'</button>'+
-    '<div class="pcap"><button type="button" class="pcb" data-act="exopen" data-id="'+esc(it.id)+'"><b data-nt>'+esc(it.title)+'</b>'+(it.descr?' <span data-nt>'+esc(it.descr)+'</span>':'')+'</button></div></article>';
+    '<div class="pcap"><button type="button" class="pcb" data-act="exopen" data-id="'+esc(it.id)+'"><b data-nt>'+esc(it.title)+'</b>'+(it.descr?' <span data-nt>'+exHt(it.descr,false)+'</span>':'')+'</button></div></article>';
 }
-function srBody(){
+function srWebPanel(){
+  var q=(EX.q||"").trim();
+  if(!q)return '<h3 class="hs">Cerca sul web</h3><p class="srnote">Scrivi cosa vuoi cucinare, per esempio «tiramisù»: ti apro i risultati nel browser.</p>';
+  var u="https://www.google.com/search?q=",st="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 10px";
+  return '<p class="srnote">Le ricette trovate si aprono nel browser, fuori dall’app.</p>'+
+    '<a class="b p wide" style="'+st+'" href="'+u+encodeURIComponent(q+" ricetta")+'" target="_blank" rel="noopener">Cerca «'+esc(q)+'» su Google</a>'+
+    '<a class="b wide" style="'+st+'" href="'+u+encodeURIComponent(q+" ricetta site:giallozafferano.it")+'" target="_blank" rel="noopener">Solo su GialloZafferano</a>'}
+function srBody(){return EX.tab==="web"?srWebPanel():srBody0()}
+function srBody0(){
   var st=EX.state;
   if(st==="loading")return '<div class="sr-spin" role="status" aria-label="Carico"></div>';
   if(st==="setup")return '<h3 class="hs">Esplora non è ancora attivo</h3><p class="srnote">Manca la configurazione nel database: apri il file supabase-esplora.sql, incollalo in Supabase (SQL Editor) e premi Run.</p>'+(EX.diag?'<p class="srnote srdiag" data-nt>'+esc(EX.diag)+'</p>':'')+'<div class="acts"><button type="button" class="b p" data-act="exretry">Riprova</button></div>';
@@ -2302,12 +2316,12 @@ function srBody(){
   if(st==="done"){
     var v=exVisible();
     if(!v.length){
-      if(EX.q)return '<h3 class="hs">Nessun risultato</h3><p class="srnote">Prova con un’altra parola.</p>';
+      if(EX.q)return '<h3 class="hs">Nessun risultato</h3><p class="srnote">Prova con un’altra parola, o cerca nella scheda Web.</p>'+(EX.more?'<div class="acts" style="justify-content:center"><button type="button" class="b" data-act="exmore">Cerca in altre ricette</button></div>':'');
       if(EX.tab==="follow")return '<h3 class="hs">Non segui ancora nessuno</h3><p class="srnote">Tocca Segui su un profilo: le sue nuove ricette compariranno qui.</p>';
       if(EX.tab==="mine")return '<h3 class="hs">Non hai ancora pubblicato ricette</h3><p class="srnote">Tieni premuta una tua ricetta nell’elenco e scegli «Pubblica su Esplora».</p>';
       return '<h3 class="hs">Nessuna ricetta pubblicata, per ora</h3><p class="srnote">Sii il primo: tieni premuta una tua ricetta nell’elenco e scegli «Pubblica su Esplora».</p>';
     }
-    return v.map(exPost).join("")+(EX.more&&!EX.q?'<div class="acts" style="justify-content:center"><button type="button" class="b" data-act="exmore">Carica altre</button></div>':'');
+    return v.map(exPost).join("")+(EX.more?'<div class="acts" style="justify-content:center"><button type="button" class="b" data-act="exmore">Carica altre</button></div>':'');
   }
   return '<div class="sr-spin" role="status" aria-label="Carico"></div>';
 }
@@ -2315,8 +2329,8 @@ function searchHTML(){
   var t=EX.tab;
   function sg(m,l){return '<button type="button" role="tab" class="'+(t===m?"on":"")+'" aria-selected="'+(t===m)+'" data-act="extab" data-m="'+m+'">'+l+'</button>'}
   return '<div class="sheet"><div class="top"><div class="hdr"><h2 class="tfx"><span>Esplora</span>'+hog("search")+'</h2></div>'+
-    '<div class="mseg" role="tablist" aria-label="Esplora">'+sg("all","Tutte")+sg("follow","Seguiti")+sg("mine","Le mie")+'</div>'+
-    '<input id="sr-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cerca ricette e cuochi" aria-label="Cerca ricette e cuochi" value="'+esc(EX.q)+'"></div>'+
+    '<div class="mseg" role="tablist" aria-label="Esplora">'+sg("all","Tutte")+sg("follow","Seguiti")+sg("web","Web")+'</div>'+
+    '<input id="sr-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+(t==="web"?"Cerca ricette sul web":"Cerca ricette, cuochi, #hashtag")+'" aria-label="'+(t==="web"?"Cerca ricette sul web":"Cerca ricette, cuochi, #hashtag")+'" value="'+esc(EX.q)+'"></div>'+
     '<div class="sr" id="sr-body">'+srBody()+'</div></div>';
 }
 function srUpdate(){var b=$("#sr-body");if(b)b.innerHTML=srBody()}
@@ -2353,7 +2367,7 @@ function webHTML(){
   }
   var acts='<div class="webacts"><button type="button" class="b p" data-act="'+(saved?"exopensaved":"exsave")+'"'+(EX.dst!=="ok"?" disabled":"")+'>'+(saved?"Salvata: aprila nel ricettario":"Salva nel mio ricettario")+'</button>'+
     (me?'<button type="button" class="b d'+(EX.unsure?" sure":"")+'" data-act="'+(EX.unsure?"exunok":"exun")+'">'+(EX.unsure?"Conferma: ritira da Esplora":"Ritira da Esplora")+'</button>':'')+'</div>';
-  return '<div class="sheet rc rc'+tintIdx(it)+'">'+head+hero+who+(it.descr?'<p class="dcapt" data-nt>'+esc(it.descr)+'</p>':'')+acts+body+'</div>';
+  return '<div class="sheet rc rc'+tintIdx(it)+'">'+head+hero+who+(it.descr?'<p class="dcapt" data-nt>'+exHt(it.descr,true)+'</p>':'')+acts+body+'</div>';
 }
 function exSave(){
   var it=EX.det||EX.sel;if(!it||!it.data)return;var d=it.data,p=EX.prof[it.user_id]||{};
@@ -2419,9 +2433,9 @@ function pshRender(){
     var r=recipes.find(function(q){return q.id===PSH.rid});if(!r){pshClose();return}
     var pub=PUB[PSH.rid];
     h='<div class="tmh"><h3>'+(pub?"Aggiorna su Esplora":"Pubblica su Esplora")+'</h3><button class="tmx" data-act="pshclose" aria-label="Chiudi">✕</button></div><p class="wsubt" data-nt>'+esc(r.title||"Senza nome")+'</p>';
-    if(!MYP)h+='<label class="l" for="p-un">Scegli il tuo username</label><input id="p-un" type="text" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="per esempio nonna.lella"><p class="srnote">Da 3 a 20 caratteri: lettere minuscole, numeri, punto e trattino basso. Non si può cambiare.</p>';
-    h+='<label class="l" for="p-ds">Descrizione (breve)</label><textarea id="p-ds" maxlength="200" rows="3" placeholder="Due righe per far venire fame">'+esc(pub?pub.descr:"")+'</textarea>'+
-      '<p class="srnote">'+(r.photo?'La foto della ricetta sarà la copertina.':'Senza foto la ricetta compare con uno sfondo colorato.')+'</p><p class="srnote">Chiunque potrà leggerla, ma nessuno potrà modificarla o commentarla.</p>'+
+    if(!MYP){var un0=exProfUn();h+=un0?'<p class="srnote">Pubblicherai come <b data-nt>@'+esc(un0)+'</b> (lo username del tuo profilo).</p>':'<p class="srnote">Prima di pubblicare imposta il tuo username in Impostazioni › Profilo.</p>'}
+    h+='<label class="l" for="p-ds">Descrizione (breve)</label><textarea id="p-ds" maxlength="200" rows="3" placeholder="Due righe per far venire fame, poi gli hashtag: #dolce #veloce">'+esc(pub?pub.descr:"")+'</textarea>'+
+      '<p class="srnote">Gli hashtag (per esempio #dolce #veloce) servono a ritrovare la ricetta nella ricerca.</p><p class="srnote">'+(r.photo?'La foto della ricetta sarà la copertina.':'Senza foto la ricetta compare con uno sfondo colorato.')+'</p><p class="srnote">Chiunque potrà leggerla, ma nessuno potrà modificarla o commentarla.</p>'+
       '<div class="perr" id="p-err">'+esc(PSH.err)+'</div>'+
       '<button type="button" class="b p wide"'+(PSH.busy?" disabled":"")+' data-act="pshgo">'+(pub?"Aggiorna":"Pubblica")+'</button>'+
       (pub?'<button type="button" class="b d wide'+(PSH.unsure?" sure":"")+'" data-act="'+(PSH.unsure?"pshunok":"pshun")+'">'+(PSH.unsure?"Conferma: ritira da Esplora":"Ritira da Esplora")+'</button>':'');
@@ -2436,11 +2450,12 @@ async function exPubGo(){
   var descr=(($("#p-ds")||{}).value||"").trim().slice(0,200);
   try{
     if(!MYP){
-      var un=((($("#p-un")||{}).value)||"").trim().toLowerCase();
-      if(!/^[a-z0-9_.]{3,20}$/.test(un)){pshErr("Username non valido: da 3 a 20 caratteri tra lettere minuscole, numeri, punto e trattino basso.");return}
+      var un=exProfUn();
+      if(!un){pshErr("Imposta prima il tuo username in Impostazioni › Profilo.");return}
+      if(!/^[a-z0-9_.]{3,20}$/.test(un)){pshErr("Lo username del profilo non è valido: da 3 a 20 caratteri tra lettere minuscole, numeri, punto e trattino basso. Correggilo in Impostazioni › Profilo.");return}
       var prow={user_id:curUser.id,username:un,display_name:exDisplayName(),bio:"",avatar:await exThumb(profile&&profile.photo,96)};
       var x=await sb.from("public_profiles").insert(prow);
-      if(x&&x.error){pshErr(String(x.error.code)==="23505"?"Questo username è già in uso, scegline un altro.":(exSetupErr(x.error)?"Esplora non è ancora attivo: manca la configurazione del database.":"Non sono riuscito a creare il profilo. Riprova."));return}
+      if(x&&x.error){pshErr(String(x.error.code)==="23505"?"Questo username è già in uso: cambialo in Impostazioni › Profilo.":(exSetupErr(x.error)?"Esplora non è ancora attivo: manca la configurazione del database.":"Non sono riuscito a creare il profilo. Riprova."));return}
       MYP=prow;EX.prof[curUser.id]=prow;
     }
     var ings=(r.ingredients||[]).filter(function(i){return i&&i.n});
@@ -2468,6 +2483,22 @@ async function exSaveProf(){
     MYP.display_name=dn;MYP.bio=bio;EX.prof[curUser.id]=MYP;pshClose();render(false);flash("Profilo aggiornato.");
   }catch(e){pshErr("Non sono riuscito a salvare. Riprova.")}
 }
+var UNSYNC=false;
+async function exSyncUn(quiet){
+  if(!sb||!curUser||!MYP||UNSYNC)return;
+  var un=exProfUn();if(!un||un===MYP.username)return;
+  if(!/^[a-z0-9_.]{3,20}$/.test(un)){if(!quiet)flash("Username non valido per Esplora: da 3 a 20 caratteri tra minuscole, numeri, punto e trattino basso.");return}
+  UNSYNC=true;
+  try{
+    var r=await sb.from("public_profiles").update({username:un}).eq("user_id",curUser.id).select("user_id");
+    if(r&&r.error){if(!quiet)flash(String(r.error.code)==="23505"?"Questo username è già in uso su Esplora: scegline un altro.":"Non sono riuscito ad aggiornare lo username su Esplora.");return}
+    if(!r||!r.data||!r.data.length){if(!quiet)flash("Non sono riuscito ad aggiornare lo username su Esplora.");return}
+    MYP.username=un;EX.prof[curUser.id]=MYP;
+    if(!quiet)flash("Username aggiornato anche su Esplora.");
+    if(view==="search")srUpdate();
+  }catch(e){}finally{UNSYNC=false}
+}
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-pf")==="username")exSyncUn(false)});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="sr-q"){EX.q=e.target.value;srUpdate()}});
 var SM=null,editFrom="";
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="d-title")dishLive()});
@@ -2623,6 +2654,8 @@ document.addEventListener("click",function(e){
   if(a==="wshall"){closeMenu();wShop([0,1,2,3,4,5,6]);return}
   if(a==="wshday"){closeMenu();wShop([wday]);return}
   if(a==="wshtog"){WINCL=!WINCL;try{localStorage.setItem("ever-wincl",WINCL?"1":"0")}catch(e){}var pmw=document.getElementById("pmenu");if(pmw)pmw.innerHTML=wshBody();return}
+  if(a==="extag"){EX.q=el.dataset.t||"";EX.tab="all";EX.loaded=false;EX.items=[];EX.stack=[];EX.sel=null;EX.det=null;EX.pv=null;go("search",true);render(false);exLoad(false);return}
+  if(a==="extab"&&el.dataset.m==="web"){EX.tab="web";render(false);return}
   if(a==="extab"){EX.tab=el.dataset.m;EX.loaded=false;EX.items=[];render(false);exLoad(false);return}
   if(a==="exretry"){EX.loaded=false;exOpen();return}
   if(a==="exmore"){exLoad(true);return}
