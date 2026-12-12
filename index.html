@@ -858,6 +858,26 @@ button.ckp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes hhWaveL{0%,100%{transform:rotate(-25deg)}25%{transform:rotate(-35deg) translateY(-2px)}50%{transform:rotate(-22deg)}75%{transform:rotate(-32deg) translateY(-1.5px)}}
 @keyframes hhWaveR{0%,100%{transform:rotate(25deg)}25%{transform:rotate(35deg) translateY(-2px)}50%{transform:rotate(22deg)}75%{transform:rotate(32deg) translateY(-1.5px)}}
 @media (prefers-reduced-motion:reduce){.chef-hedgehog .hh-body-group,.chef-hedgehog .hh-shadow,.chef-hedgehog .hh-hat,.chef-hedgehog .hh-nose,.chef-hedgehog .hh-eyes,.chef-hedgehog .hh-paw-l,.chef-hedgehog .hh-paw-r{animation:none}}
+/* tutorial contestuale */
+#tutov{position:fixed;inset:0;z-index:9000;background:rgba(10,8,4,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);touch-action:none}
+#tutring{position:fixed;z-index:9001;pointer-events:none;border:3px solid var(--accent);box-sizing:border-box}
+#tutbub{position:fixed;z-index:9002;box-sizing:border-box;width:min(300px,calc(100vw - 24px));background:var(--card,#fff);color:var(--ink,#1c1b18);border:2px solid var(--accent);border-radius:20px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.28);font:500 16px/1.4 system-ui,sans-serif}
+#tutbub p{margin:0 0 12px}
+#tutarr{position:absolute;width:14px;height:14px;margin-left:-7px;background:var(--card,#fff);border:solid var(--accent);transform:rotate(45deg)}
+#tutbub.sotto #tutarr{top:-9px;border-width:2px 0 0 2px}
+#tutbub.sopra #tutarr{bottom:-9px;border-width:0 2px 2px 0}
+.tutfoot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tuthand{font-size:24px;display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+#tutov{animation:tutFade .3s ease-out both}
+#tutbub{animation:tutPop .4s cubic-bezier(.3,1.4,.5,1) both}
+#tutring{animation:tutPulse 1.4s ease-in-out infinite}
+.tuthand{animation:tutHand 1s ease-in-out infinite}
+}
+@keyframes tutFade{from{opacity:0}}
+@keyframes tutPop{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes tutPulse{50%{box-shadow:0 0 0 7px rgba(242,191,26,.35)}}
+@keyframes tutHand{50%{transform:translateY(-6px) scale(1.12)}}
 /* ricette e piatti da completare */
 .row.todo{box-shadow:inset 5px 0 0 #F29F05;background-image:linear-gradient(rgba(242,159,5,.14),rgba(242,159,5,.14))}
 .tdb{display:inline-block;flex:0 0 auto;background:#F29F05;color:#231600;border-radius:99px;padding:3px 8px;font:700 11px/1.2 system-ui,sans-serif}
@@ -1283,6 +1303,13 @@ var PATS=[
  mkP(/^Non ancora sincronizzato: controlla la connessione\.$/,"Not synced yet: check your connection.","Aún sin sincronizar: revisa la conexión.","Pas encore synchronisé : vérifiez la connexion.","尚未同步：请检查网络连接。"),
  mkP(/^Sono salvati su questo dispositivo e nel tuo account\.$/,"They are saved on this device and in your account.","Se guardan en este dispositivo y en tu cuenta.","Elles sont enregistrées sur cet appareil et dans votre compte.","数据保存在本设备和你的账户中。"),
  mkP(/^Sono salvati solo su questo dispositivo\.$/,"They are saved only on this device.","Se guardan solo en este dispositivo.","Elles sont enregistrées uniquement sur cet appareil.","数据仅保存在本设备上。"),
+ mkP(/^Crea qui la tua prima ricetta o incolla le tue dosi personali\.$/,"Create your first recipe here, or paste in your own quantities.","Crea aquí tu primera receta o pega tus propias cantidades.","Créez ici votre première recette ou collez vos propres dosages.","在这里创建你的第一个食谱，或粘贴你自己的用量。"),
+ mkP(/^💡 Il superpotere di Ever: tocca qualsiasi ingrediente per ricalcolare tutta la ricetta in proporzione al volo, senza alterare l’originale!$/,"💡 Ever’s superpower: tap any ingredient to rescale the whole recipe on the fly, without changing the original!","💡 El superpoder de Ever: toca cualquier ingrediente para recalcular toda la receta al instante, sin alterar la original.","💡 Le super-pouvoir d’Ever : touchez un ingrédient pour recalculer toute la recette à la volée, sans modifier l’originale !","💡 Ever 的超能力：点按任意食材，即可按比例重新计算整个食谱，原食谱保持不变！"),
+ mkP(/^Organizza i tuoi pasti giornalieri o crea un Piatto unendo più ricette insieme\.$/,"Plan your daily meals or create a Dish by combining recipes.","Organiza tus comidas diarias o crea un Plato uniendo varias recetas.","Organisez vos repas quotidiens ou créez un Plat en réunissant plusieurs recettes.","安排每日餐食，或将多个食谱组合成一道菜品。"),
+ mkP(/^Tocca gli ingredienti per segnarli come presi\. Se aggiungi più ricette, le quantità uguali si sommano in automatico!$/,"Tap ingredients to mark them as picked up. If you add several recipes, matching quantities add up automatically!","Toca los ingredientes para marcarlos como comprados. Si añades varias recetas, las cantidades iguales se suman solas.","Touchez les ingrédients pour les cocher. Si vous ajoutez plusieurs recettes, les quantités identiques s’additionnent !","点按食材标记为已购买。添加多个食谱时，相同的用量会自动相加！"),
+ mkP(/^Ho capito$/,"Got it","Entendido","Compris","知道了"),
+ mkP(/^Ripristina suggerimenti guida$/,"Reset guide tips","Restablecer consejos de la guía","Réafficher les conseils","重置引导提示"),
+ mkP(/^Suggerimenti ripristinati\.$/,"Tips reset.","Consejos restablecidos.","Conseils réinitialisés.","提示已重置。"),
  mkP(/^Da completare$/,"Unfinished","Por completar","À compléter","待完善"),
  mkP(/^Ultimo backup su file: (.*)\.$/,"Last file backup: $1.","Última copia en archivo: $1.","Dernière sauvegarde dans un fichier : $1.","上次文件备份：$1。"),
  mkP(/^Attiva · ultimo salvataggio alle (.*)$/,"Active · last saved at $1","Activa · último guardado a las $1","Active · dernier enregistrement à $1","已启用 · 上次保存于 $1"),
@@ -1724,6 +1751,7 @@ function setHTML(){
    '<div class="lgrp">'+prof+acct+'</div>'+
    '<div class="lgrp">'+lrow("spo","asp","Aspetto",spVal("asp"))+lrow("spo","lang","Lingua",spVal("lang"))+lrow("spo","rec","Ricette",spVal("rec"))+lrow("spo","al","Allergeni",spVal("al"))+lrow("spo","cook","In cucina",spVal("cook"))+'</div>'+
    '<div class="lgrp">'+lrow("spo","dat","Dati e backup",spVal("dat"))+'</div>'+
+   '<div class="lgrp"><button type="button" class="lrow" data-act="tutreset"><span class="lic" style="background:#F29F05" aria-hidden="true">💡</span><span class="lbody"><span class="llb">Ripristina suggerimenti guida</span></span></button></div>'+
    '<p class="sh" style="text-align:center;margin:18px 0 0">Ever</p></div>';
 }
 function spBack(title){return '<div class="sheet"><div class="fbar"><button class="back glass" data-act="spback">‹ Impostazioni</button></div><h2 class="t">'+title+'</h2>'}
@@ -3068,6 +3096,7 @@ document.addEventListener("click",function(e){
   if(a==="dphlib"){closeMenu();$("#dph-lib").click();return}
   if(a==="dphrm"){closeMenu();collectDish();dedit.photo="";$("#v-dish").innerHTML=dishHTML();return}
   if(a==="dsave"){collectDish();var nm=(dedit.title||"").trim();if(!nm){flash("Dai un nome al piatto.");return}var od={id:dedit.id,title:nm,desc:(dedit.desc||"").trim(),photo:dedit.photo||"",group:dedit.group||"",todo:!!dedit.todo,rec:(dedit.rec||[]).filter(function(id){return recipes.some(function(r){return r.id===id})}),updated:Date.now()};var di=dishes.findIndex(function(x){return x.id===od.id});if(di<0)dishes.push(od);else dishes[di]=od;saveDishes();dedit=null;sure=false;go("menu");flash("Piatto salvato.");return}
+  if(a==="tutreset"){lsDel(TUTK);flash("Suggerimenti ripristinati.");return}
   if(a==="todotog"){var to=view==="dish"?dedit:editing;if(!to)return;to.todo=!to.todo;el.classList.toggle("on",to.todo);el.setAttribute("aria-pressed",String(to.todo));if(view==="form")saveDraft();return}
   if(a==="ddel0"){collectDish();sure=true;$("#v-dish").innerHTML=dishHTML();return}
   if(a==="dno"){sure=false;$("#v-dish").innerHTML=dishHTML();return}
@@ -3423,6 +3452,80 @@ var l=document.createElement("link");l.rel="apple-touch-startup-image";
 l.media="(prefers-color-scheme:"+c[0]+") and "+mq;l.href=cv.toDataURL("image/png");
 document.head.appendChild(l)})})};
 im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(CHEF.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" '))}catch(e){}})();
+/* ===== Tutorial contestuale: ogni suggerimento compare una sola volta ===== */
+var TUTK="ever-tutorial-v1",tutCur=null,tutLast="";
+var TUT=[
+ {id:"nuova",sel:"#fab[data-act=new]:not(.off)",txt:"Crea qui la tua prima ricetta o incolla le tue dosi personali."},
+ {id:"dosi",sel:"#v-recipe.on li.ipill.clk",txt:"💡 Il superpotere di Ever: tocca qualsiasi ingrediente per ricalcolare tutta la ricetta in proporzione al volo, senza alterare l’originale!"},
+ {id:"menu",sel:"#v-menu .mseg",txt:"Organizza i tuoi pasti giornalieri o crea un Piatto unendo più ricette insieme."},
+ {id:"spesa",sel:"#v-shop button.sp",txt:"Tocca gli ingredienti per segnarli come presi. Se aggiungi più ricette, le quantità uguali si sommano in automatico!"}];
+function tutSeen(){try{var o=JSON.parse(lsGet(TUTK)||"{}");return o&&typeof o==="object"?o:{}}catch(e){return {}}}
+function tutMark(id){var o=tutSeen();o[id]=1;try{localStorage.setItem(TUTK,JSON.stringify(o))}catch(e){}}
+function tutClose(seen){
+  if(!tutCur)return;if(seen)tutMark(tutCur.step.id);
+  ["tutov","tutring","tutbub"].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()});
+  tutCur=null;tutLast="";
+}
+/* l'elemento è davvero sullo schermo e non coperto da altro? */
+function tutRect(sel){
+  var t=document.querySelector(sel);if(!t)return null;
+  var r=t.getBoundingClientRect();if(!r.width||!r.height)return null;
+  var x=r.left+r.width/2,y=r.top+r.height/2;
+  if(x<0||y<0||x>innerWidth||y>innerHeight)return null;
+  var ov=["tutov","tutring","tutbub"].map(function(i){return document.getElementById(i)});
+  var top=(document.elementsFromPoint?document.elementsFromPoint(x,y):[]).filter(function(e){return !ov.some(function(o){return o&&o.contains(e)})})[0];
+  return top&&(top===t||t.contains(top))?{el:t,r:r}:null;
+}
+function tutPlace(f){
+  var r=f.r,p=6,x=Math.max(2,r.left-p),y=Math.max(2,r.top-p),w=Math.min(innerWidth-2,r.right+p)-x,h=r.bottom+p-y;
+  var rad=Math.min(h/2,Math.max(16,(parseFloat(getComputedStyle(f.el).borderTopLeftRadius)||0)+p),w/2);
+  var W=innerWidth,H=innerHeight,a=" A"+rad+" "+rad+" 0 0 1 ";
+  var hole="M"+(x+rad)+" "+y+" H"+(x+w-rad)+a+(x+w)+" "+(y+rad)+" V"+(y+h-rad)+a+(x+w-rad)+" "+(y+h)+" H"+(x+rad)+a+x+" "+(y+h-rad)+" V"+(y+rad)+a+(x+rad)+" "+y+"Z";
+  var clip='path(evenodd,"M0 0H'+W+'V'+H+'H0Z '+hole+'")';
+  var ov=$("#tutov"),ring=$("#tutring"),bub=$("#tutbub");
+  ov.style.clipPath=clip;ov.style.webkitClipPath=clip;
+  ring.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px;border-radius:"+rad+"px";
+  var bw=bub.offsetWidth,bh=bub.offsetHeight,cx=r.left+r.width/2;
+  var left=Math.max(12,Math.min(cx-bw/2,W-bw-12)),above=y+h+bh+18>H;
+  bub.className=above?"sopra":"sotto";
+  bub.style.left=left+"px";bub.style.top=Math.max(12,above?y-bh-16:y+h+16)+"px";
+  $("#tutarr").style.left=Math.max(22,Math.min(cx-left,bw-22))+"px";
+}
+function tutOpen(step,f){
+  var ov=document.createElement("div");ov.id="tutov";
+  var ring=document.createElement("div");ring.id="tutring";
+  var bub=document.createElement("div");bub.id="tutbub";bub.setAttribute("role","dialog");bub.setAttribute("aria-live","polite");
+  bub.innerHTML='<span id="tutarr"></span><p>'+esc(step.txt)+'</p><div class="tutfoot"><span class="tuthand" aria-hidden="true">👆</span><button type="button" class="b p" id="tutok">Ho capito</button></div>';
+  document.body.appendChild(ov);document.body.appendChild(ring);document.body.appendChild(bub);
+  tutCur={step:step,key:""};
+  $("#tutok").addEventListener("click",function(){tutClose(true)});
+  tutPlace(f);
+}
+function tutTick(){
+  var l=$("#v-login");
+  if(l&&!l.classList.contains("hide"))return tutClose(false);
+  if(tutCur){
+    var g=tutRect(tutCur.step.sel);if(!g)return tutClose(false);
+    var k=[g.r.left,g.r.top,g.r.width,g.r.height,innerWidth,innerHeight].join();
+    if(k!==tutCur.key){tutCur.key=k;tutPlace(g)}
+    return;
+  }
+  var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+  var seen=tutSeen();
+  for(var i=0;i<TUT.length;i++){
+    if(seen[TUT[i].id])continue;
+    var f=tutRect(TUT[i].sel);if(!f)continue;
+    /* aspetta che scorrimenti e animazioni siano finiti */
+    var key=TUT[i].id+[f.r.left,f.r.top].map(Math.round).join();
+    if(key===tutLast)tutOpen(TUT[i],f);else tutLast=key;
+    return;
+  }
+}
+document.addEventListener("click",function(e){
+  if(tutCur&&e.target.closest&&e.target.closest(tutCur.step.sel))tutClose(true);
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")tutClose(true)});
+setInterval(tutTick,350);
 authInit();
 })();
 </script>
