@@ -858,6 +858,24 @@ button.ckp{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes hhWaveL{0%,100%{transform:rotate(-25deg)}25%{transform:rotate(-35deg) translateY(-2px)}50%{transform:rotate(-22deg)}75%{transform:rotate(-32deg) translateY(-1.5px)}}
 @keyframes hhWaveR{0%,100%{transform:rotate(25deg)}25%{transform:rotate(35deg) translateY(-2px)}50%{transform:rotate(22deg)}75%{transform:rotate(32deg) translateY(-1.5px)}}
 @media (prefers-reduced-motion:reduce){.chef-hedgehog .hh-body-group,.chef-hedgehog .hh-shadow,.chef-hedgehog .hh-hat,.chef-hedgehog .hh-nose,.chef-hedgehog .hh-eyes,.chef-hedgehog .hh-paw-l,.chef-hedgehog .hh-paw-r{animation:none}}
+/* ricette e piatti da completare */
+.row.todo{box-shadow:inset 5px 0 0 #F29F05;background-image:linear-gradient(rgba(242,159,5,.14),rgba(242,159,5,.14))}
+.tdb{display:inline-block;flex:0 0 auto;background:#F29F05;color:#231600;border-radius:99px;padding:3px 8px;font:700 11px/1.2 system-ui,sans-serif}
+.tdv{margin:10px 0}.tdv .tdb{font-size:14px;padding:6px 12px}
+.chipb.tdt{margin:12px 0 4px}.chipb.tdt.on{background:#F29F05;border-color:#F29F05;color:#231600}
+/* splash: il riccio entra di lato e lancia il cappello */
+@media (prefers-reduced-motion:no-preference){
+.lg.lgload .chef-hedgehog .hh-body-group{animation:spRun 1.3s linear both,hhIdle 2.2s ease-in-out 2.4s infinite}
+.lg.lgload .chef-hedgehog .hh-shadow{animation:spShadow 1.3s linear both,hhShadowIdle 2.2s ease-in-out 2.4s infinite}
+.lg.lgload .chef-hedgehog .hh-hat{transform-origin:100px 50px;animation:spHat 1.15s linear 1.15s both}
+.lg.lgload .chef-hedgehog .hh-paw-l{transform-box:view-box;transform-origin:62px 144px;animation:spPawL .6s ease-in-out 1s both}
+.lg.lgload .chef-hedgehog .hh-paw-r{transform-box:view-box;transform-origin:138px 144px;animation:spPawR .6s ease-in-out 1s both}
+}
+@keyframes spRun{0%{transform:translate(-320px,0) rotate(10deg)}16%{transform:translate(-225px,-26px) rotate(14deg)}30%{transform:translate(-150px,0) rotate(8deg)}44%{transform:translate(-85px,-22px) rotate(12deg)}58%{transform:translate(-25px,0) rotate(8deg)}68%{transform:translate(8px,0) rotate(-9deg) scale(1.08,.9)}78%{transform:translate(0,0) rotate(3deg) scale(.97,1.04)}88%{transform:translate(0,0) scale(1.1,.86)}100%{transform:translate(0,-8px) scale(.96,1.06)}}
+@keyframes spShadow{0%{transform:translateX(-320px) scale(.8)}16%{transform:translateX(-225px) scale(.6)}30%{transform:translateX(-150px)}44%{transform:translateX(-85px) scale(.65)}58%{transform:translateX(-25px)}68%{transform:translateX(8px) scale(1.15)}100%{transform:translateX(0)}}
+@keyframes spHat{0%{transform:translate(0,0) rotate(0)}8%{transform:translate(0,7px) rotate(-6deg)}30%{transform:translate(14px,-62px) rotate(150deg)}48%{transform:translate(18px,-82px) rotate(290deg)}68%{transform:translate(8px,-48px) rotate(420deg)}84%{transform:translate(0,4px) rotate(360deg) scale(1.1,.86)}92%{transform:translate(0,-6px) rotate(355deg)}100%{transform:translate(0,0) rotate(360deg)}}
+@keyframes spPawL{0%,100%{transform:rotate(-25deg)}45%{transform:translate(-8px,-26px) rotate(-60deg)}}
+@keyframes spPawR{0%,100%{transform:rotate(25deg)}45%{transform:translate(8px,-26px) rotate(60deg)}}
 /* cronologia ricerche web */
 .whh{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 4px;font:650 13px/1 var(--sf);color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 .whrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
@@ -1265,6 +1283,7 @@ var PATS=[
  mkP(/^Non ancora sincronizzato: controlla la connessione\.$/,"Not synced yet: check your connection.","Aún sin sincronizar: revisa la conexión.","Pas encore synchronisé : vérifiez la connexion.","尚未同步：请检查网络连接。"),
  mkP(/^Sono salvati su questo dispositivo e nel tuo account\.$/,"They are saved on this device and in your account.","Se guardan en este dispositivo y en tu cuenta.","Elles sont enregistrées sur cet appareil et dans votre compte.","数据保存在本设备和你的账户中。"),
  mkP(/^Sono salvati solo su questo dispositivo\.$/,"They are saved only on this device.","Se guardan solo en este dispositivo.","Elles sont enregistrées uniquement sur cet appareil.","数据仅保存在本设备上。"),
+ mkP(/^Da completare$/,"Unfinished","Por completar","À compléter","待完善"),
  mkP(/^Ultimo backup su file: (.*)\.$/,"Last file backup: $1.","Última copia en archivo: $1.","Dernière sauvegarde dans un fichier : $1.","上次文件备份：$1。"),
  mkP(/^Attiva · ultimo salvataggio alle (.*)$/,"Active · last saved at $1","Activa · último guardado a las $1","Active · dernier enregistrement à $1","已启用 · 上次保存于 $1"),
  mkP(/^Errore: (.*)\. I dati sono al sicuro su questo telefono\.$/,"Error: $1. Your data is safe on this phone.","Error: $1. Tus datos están a salvo en este teléfono.","Erreur : $1. Vos données sont en sécurité sur ce téléphone.","错误：$1。你的数据在这部手机上是安全的。"),
@@ -1576,7 +1595,7 @@ function urlErr(){
     var er=q.get("error"),ed=q.get("error_description");
     if(er||ed){
       var m=(er==="access_denied")?"Accesso annullato.":"Accesso non riuscito: "+String(ed||er).replace(/\+/g," ");
-      setTimeout(function(){loginErr(m)},0);
+      setTimeout(function(){loginErr(m)},Math.max(0,splashEnd-Date.now())+50);
       try{history.replaceState(null,"",location.pathname)}catch(e){}
     }
   }catch(e){}
@@ -1599,8 +1618,11 @@ function loginHTML(){
     '<div class="lgdesc"><p class="lgtag">Le tue ricette, sempre con te.</p>'+
     '<ul class="lgf"><li>'+ic("rec")+'<span>Ricette con foto, gruppi e allergeni</span></li><li>'+ic("cook")+'<span>Menù e lista della spesa</span></li><li>'+ic("acct")+'<span>Sincronizzato su tutti i tuoi dispositivi</span></li></ul></div></div>';
 }
-function showLogin(){var l=$("#v-login");if(!l)return;l.className="";l.innerHTML=loginHTML()}
-function hideLogin(){var l=$("#v-login");if(l)l.className="hide"}
+/* lascia finire l'animazione di apertura prima di cambiare schermata */
+var splashEnd=Date.now()+(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches?0:2400),splashT=null;
+function afterSplash(fn){clearTimeout(splashT);var w=splashEnd-Date.now();if(w>0&&$("#v-login .lgload"))splashT=setTimeout(fn,w);else fn()}
+function showLogin(){afterSplash(function(){var l=$("#v-login");if(!l)return;l.className="";l.innerHTML=loginHTML()})}
+function hideLogin(){afterSplash(function(){var l=$("#v-login");if(l)l.className="hide"})}
 async function onSignedIn(user){
   if(signing)return;signing=true;
   try{
@@ -2096,7 +2118,7 @@ function readPhoto(file,cb){
 function rowsHTML(){
   var ql=sq.trim().toLowerCase();
   var res=sorted().filter(function(r){if(!ql)return true;return ((r.title||"")+" "+(r.ingredients||[]).map(function(i){return (i.n||"")+" "+(i.m||"")}).join(" ")).toLowerCase().indexOf(ql)>=0});
-  function rw(r){var ing=(r.ingredients||[]).map(function(i){return i.n}).filter(Boolean).join(", ");var al=alsOn()?recipeAl(r):[];return '<button class="row" data-act="tab" data-id="'+esc(r.id)+'">'+avatar(r)+'<span class="rtx"><span class="rline"><span class="rtw"><span class="rt">'+esc(r.title||"Senza nome")+'</span>'+dietBadges(r)+'</span><span class="rs">'+(r.serv?"Per "+r.serv:"")+'</span></span><span class="rline"><span class="rsub'+(ing?"":" ui")+'">'+(ing?esc(ing):"Nessun ingrediente")+'</span>'+(al.length?'<span class="alb" aria-label="Allergeni">'+alBadges(al)+'</span>':'')+'</span></span></button>'}
+  function rw(r){var ing=(r.ingredients||[]).map(function(i){return i.n}).filter(Boolean).join(", ");var al=alsOn()?recipeAl(r):[];return '<button class="row'+(r.todo?" todo":"")+'" data-act="tab" data-id="'+esc(r.id)+'">'+avatar(r)+'<span class="rtx"><span class="rline"><span class="rtw"><span class="rt">'+esc(r.title||"Senza nome")+'</span>'+dietBadges(r)+'</span><span class="rs">'+(r.serv?"Per "+r.serv:"")+'</span></span><span class="rline">'+(r.todo?TDB:"")+'<span class="rsub'+(ing?"":" ui")+'">'+(ing?esc(ing):"Nessun ingrediente")+'</span>'+(al.length?'<span class="alb" aria-label="Allergeni">'+alBadges(al)+'</span>':'')+'</span></span></button>'}
   var sel=gsel,names=groupNames();
   if(sel&&!names.some(function(g){return g.toLowerCase()===sel.toLowerCase()}))sel="";
   if(sel)res=res.filter(function(r){return (r.group||"").trim().toLowerCase()===sel.toLowerCase()});
@@ -2186,7 +2208,7 @@ function recipeHTML(){
   var k=scaleF;
   var n=r.serv?Math.round(r.serv*scaleF*10)/10:0;
   var ing=(r.ingredients||[]).map(function(i,ix){var em=iemHTML(i.n),ok=iscOK(i);if(ISC&&ISC.ix===ix&&ok)return iscLi(i,ix,em);return '<li class="ipill'+(em?'':' noimg')+(ok?' clk':'')+'"'+(ok?' data-act="iscale" data-i="'+ix+'" role="button" tabindex="0"':'')+'>'+em+'<span class="itx">'+line(i,k)+'</span></li>'}).join("");
-  return '<div class="sheet rc rc'+tintIdx(r)+'"><div class="rtop"><button class="back glass" data-act="back">‹ Ricette</button><div class="rtr"><button class="back glass tmb" data-act="tmopen" aria-label="Timer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/></svg><span>Timer</span></button><button class="back glass mor" data-act="recmenu" aria-haspopup="menu" aria-label="Altre azioni"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div></div><div class="rhero'+(r.photo?' ph':'')+'">'+(r.photo?'<img class="rphi" src="'+esc(r.photo)+'" alt="">':'')+'<h2 class="t" data-nt>'+esc(r.title)+'</h2></div>'+(PUB[r.id]?'<p class="pubbadge"><span>Pubblicata su Esplora</span></p>':'')+dietChips(r)+
+  return '<div class="sheet rc rc'+tintIdx(r)+'"><div class="rtop"><button class="back glass" data-act="back">‹ Ricette</button><div class="rtr"><button class="back glass tmb" data-act="tmopen" aria-label="Timer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/></svg><span>Timer</span></button><button class="back glass mor" data-act="recmenu" aria-haspopup="menu" aria-label="Altre azioni"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div></div><div class="rhero'+(r.photo?' ph':'')+'">'+(r.photo?'<img class="rphi" src="'+esc(r.photo)+'" alt="">':'')+'<h2 class="t" data-nt>'+esc(r.title)+'</h2></div>'+(r.todo?'<p class="tdv">'+TDB+'</p>':'')+(PUB[r.id]?'<p class="pubbadge"><span>Pubblicata su Esplora</span></p>':'')+dietChips(r)+
   '<div class="bar">'+
   
   '<button class="b p wide" data-act="shadd">Aggiungi alla spesa</button></div>'+
@@ -2225,11 +2247,14 @@ function rowHTML(i,k){
   '<select class="iu" aria-label="Unità di misura"><option value="">unità</option>'+UNITS.map(function(u){return '<option value="'+esc(u)+'"'+(u===i.u?" selected":"")+'>'+u+'</option>'}).join("")+'</select>'+
   '<button class="b rm" data-act="rm" data-i="'+k+'" aria-label="Togli ingrediente">✕</button>'+alStrip(i,k)+'</div></div></div></div>';
 }
+var TDB='<span class="tdb">Da completare</span>';
+function todoBtn(o){return '<button type="button" class="chipb tdt'+(o.todo?" on":"")+'" data-act="todotog" aria-pressed="'+!!o.todo+'">Da completare</button>'}
 function formHTML(){
   var d=editing;if(!d)return "";
   return '<div class="sheet">'+'<div class="fbar"><button class="back glass" data-act="cancel">‹ Annulla</button><button class="b p" data-act="save">Salva</button></div><h2 class="t">'+(d.isNew?'Nuova ricetta':'Modifica ricetta')+'</h2>'+
   '<div class="phb"><div class="phv">'+(d.photo?'<img src="'+esc(d.photo)+'" alt="">':CAM)+'</div><div class="pha"><button class="b phbtn" data-act="phmenu">'+PMI.edit+'<span>Modifica</span></button></div><input type="file" id="ph-cam" accept="image/*" capture="environment" hidden><input type="file" id="ph-lib" accept="image/*" hidden></div>'+
   '<label class="l" for="f-title">Nome della ricetta</label><input id="f-title" value="'+esc(d.title)+'">'+
+  todoBtn(d)+
   '<label class="l" for="f-serv">Per quante persone</label><input id="f-serv" inputmode="numeric" placeholder="Per esempio 4" value="'+esc(d.serv||"")+'">'+
   dietForm(d)+
   '<h3>Ingredienti</h3>'+d.ingredients.map(rowHTML).join("")+
@@ -2271,7 +2296,7 @@ function dishRecPills(rs,edit){
 }
 function dishViewHTML(d){
   var rs=dishRecs(d),al=alsOn()?dishAl(d):[];
-  return '<div class="sheet rc rc'+tintIdx(d)+'"><div class="rtop"><button class="back glass" data-act="dback">‹ Menù</button><button class="back glass mor" data-act="dishmenu" aria-haspopup="menu" aria-label="Altre azioni"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>'+dishHero(d,true)+
+  return '<div class="sheet rc rc'+tintIdx(d)+'"><div class="rtop"><button class="back glass" data-act="dback">‹ Menù</button><button class="back glass mor" data-act="dishmenu" aria-haspopup="menu" aria-label="Altre azioni"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>'+dishHero(d,true)+(d.todo?'<p class="tdv">'+TDB+'</p>':'')+
     (d.desc&&d.desc.trim()?'<p class="txt dd">'+esc(d.desc)+'</p>':'')+
     (rs.length?'<h3 class="hdc">Ricette del piatto</h3>'+dishRecPills(rs,false)+(al.length?'<div class="alsum"><span class="alx">Allergeni</span>'+al.map(function(n){return '<span class="alc"><span class="al">'+n+'</span>'+esc(ALS[n])+'</span>'}).join("")+'</div>':''):'<p class="sh">Nessuna ricetta in questo piatto. Tieni premuto il piatto nell’elenco e scegli Modifica per aggiungerne.</p>')+
     dishIngr(d)+'</div>';
@@ -2358,7 +2383,7 @@ function dishRows(){
   if(dgsel)l=l.filter(function(d){return (d.group||"").trim().toLowerCase()===dgsel.toLowerCase()});
   if(q)l=l.filter(function(d){return ((d.title||"")+" "+(d.desc||"")+" "+dishRecs(d).map(function(r){return r.title||""}).join(" ")).toLowerCase().indexOf(q)>=0});
   if(!l.length)return dishes.length?'<div class="empty">Nessun piatto trovato.</div>':'<div class="empty">Nessun piatto ancora. Tocca il pulsante + per segnare il primo.</div>';
-  return l.map(function(d){var rs=dishRecs(d),nr=rs.length,al=alsOn()?dishAl(d):[],sub=d.desc&&d.desc.trim()?esc(d.desc.replace(/\s+/g," ")):(nr?esc(rs.map(function(r){return r.title||"Senza nome"}).join(", ")):"Nessuna descrizione");return '<button class="row" data-act="dopen" data-id="'+esc(d.id)+'">'+avatar(d)+'<span class="rtx"><span class="rline"><span class="rt">'+esc(d.title||"Senza nome")+'</span><span class="rs">'+(nr?nr+(nr===1?" ricetta":" ricette"):"")+'</span></span><span class="rline"><span class="rsub'+((d.desc&&d.desc.trim())||nr?"":" ui")+'">'+sub+'</span>'+(al.length?'<span class="alb" aria-label="Allergeni">'+alBadges(al)+'</span>':'')+'</span></span></button>'}).join("");
+  return l.map(function(d){var rs=dishRecs(d),nr=rs.length,al=alsOn()?dishAl(d):[],sub=d.desc&&d.desc.trim()?esc(d.desc.replace(/\s+/g," ")):(nr?esc(rs.map(function(r){return r.title||"Senza nome"}).join(", ")):"Nessuna descrizione");return '<button class="row'+(d.todo?" todo":"")+'" data-act="dopen" data-id="'+esc(d.id)+'">'+avatar(d)+'<span class="rtx"><span class="rline"><span class="rt">'+esc(d.title||"Senza nome")+'</span><span class="rs">'+(nr?nr+(nr===1?" ricetta":" ricette"):"")+'</span></span><span class="rline">'+(d.todo?TDB:"")+'<span class="rsub'+((d.desc&&d.desc.trim())||nr?"":" ui")+'">'+sub+'</span>'+(al.length?'<span class="alb" aria-label="Allergeni">'+alBadges(al)+'</span>':'')+'</span></span></button>'}).join("");
 }
 function menuHTML(){
   var wk=mtab==="week",
@@ -2474,6 +2499,7 @@ function dishHTML(){
   return '<div class="sheet rc rc'+tintIdx(d)+'"><div class="fbar"><button class="back glass" data-act="dback">‹ Menù</button><button class="b p" data-act="dsave">Salva</button></div>'+dishHero(d,false)+
   '<div class="phb"><div class="phv">'+(d.photo?'<img src="'+esc(d.photo)+'" alt="">':CAM)+'</div><div class="pha"><button class="b phbtn" data-act="dphmenu">'+PMI.edit+'<span>Modifica</span></button></div><input type="file" id="dph-cam" accept="image/*" capture="environment" hidden><input type="file" id="dph-lib" accept="image/*" hidden></div>'+
   '<label class="l" for="d-title">Nome del piatto</label><input id="d-title" placeholder="Per esempio risotto ai funghi" value="'+esc(d.title)+'">'+
+  todoBtn(d)+
   '<label class="l" for="d-desc">Descrizione (facoltativa)</label><textarea id="d-desc" rows="4" placeholder="Due righe per ricordarti com’è">'+esc(d.desc)+'</textarea>'+
   dishComp(d)+dishIngr(d)+'<div class="actions">'+(d.isNew?'':(sure?'<button class="b d sure" data-act="ddel">Conferma: elimina piatto</button><button class="b" data-act="dno">Annulla</button>':'<button class="b d" data-act="ddel0">Elimina piatto</button>'))+'</div></div>';
 }
@@ -3041,7 +3067,8 @@ document.addEventListener("click",function(e){
   if(a==="dphcam"){closeMenu();$("#dph-cam").click();return}
   if(a==="dphlib"){closeMenu();$("#dph-lib").click();return}
   if(a==="dphrm"){closeMenu();collectDish();dedit.photo="";$("#v-dish").innerHTML=dishHTML();return}
-  if(a==="dsave"){collectDish();var nm=(dedit.title||"").trim();if(!nm){flash("Dai un nome al piatto.");return}var od={id:dedit.id,title:nm,desc:(dedit.desc||"").trim(),photo:dedit.photo||"",group:dedit.group||"",rec:(dedit.rec||[]).filter(function(id){return recipes.some(function(r){return r.id===id})}),updated:Date.now()};var di=dishes.findIndex(function(x){return x.id===od.id});if(di<0)dishes.push(od);else dishes[di]=od;saveDishes();dedit=null;sure=false;go("menu");flash("Piatto salvato.");return}
+  if(a==="dsave"){collectDish();var nm=(dedit.title||"").trim();if(!nm){flash("Dai un nome al piatto.");return}var od={id:dedit.id,title:nm,desc:(dedit.desc||"").trim(),photo:dedit.photo||"",group:dedit.group||"",todo:!!dedit.todo,rec:(dedit.rec||[]).filter(function(id){return recipes.some(function(r){return r.id===id})}),updated:Date.now()};var di=dishes.findIndex(function(x){return x.id===od.id});if(di<0)dishes.push(od);else dishes[di]=od;saveDishes();dedit=null;sure=false;go("menu");flash("Piatto salvato.");return}
+  if(a==="todotog"){var to=view==="dish"?dedit:editing;if(!to)return;to.todo=!to.todo;el.classList.toggle("on",to.todo);el.setAttribute("aria-pressed",String(to.todo));if(view==="form")saveDraft();return}
   if(a==="ddel0"){collectDish();sure=true;$("#v-dish").innerHTML=dishHTML();return}
   if(a==="dno"){sure=false;$("#v-dish").innerHTML=dishHTML();return}
   if(a==="ddel"){dishes=dishes.filter(function(x){return x.id!==dedit.id});saveDishes();dedit=null;sure=false;go("menu");flash("Piatto eliminato.");return}
@@ -3107,7 +3134,7 @@ document.addEventListener("click",function(e){
     collect();
     if(!editing.title){flash("Scrivi il nome della ricetta.");$("#f-title").focus();return}
     var out={id:editing.id,title:editing.title,serv:editing.serv,steps:editing.steps,notes:editing.notes,group:editing.group||"",photo:editing.photo||"",updated:Date.now(),ingredients:editing.ingredients.filter(function(i){return i.n||i.q}).map(function(i){var c=Object.assign({},i);delete c._c;return c})};
-    var ck=cleanCook(editing.cook);if(ck)out.cook=ck;var dtv=cleanDiet(editing.diet);if(dtv.length)out.diet=dtv;var wasNew=!!(editing&&editing.isNew);persist(out);selId=out.id;scaleTo=0;scaleF=1;ISC=null;dropDraft();if(wasNew)gsel="";var bk2=wasNew||editFrom==="list"?"list":"recipe";editing=null;SM=null;editFrom="";go(bk2,true);if(wasNew)setPage(0,false);flash("Ricetta salvata.");
+    if(editing.todo)out.todo=true;var ck=cleanCook(editing.cook);if(ck)out.cook=ck;var dtv=cleanDiet(editing.diet);if(dtv.length)out.diet=dtv;var wasNew=!!(editing&&editing.isNew);persist(out);selId=out.id;scaleTo=0;scaleF=1;ISC=null;dropDraft();if(wasNew)gsel="";var bk2=wasNew||editFrom==="list"?"list":"recipe";editing=null;SM=null;editFrom="";go(bk2,true);if(wasNew)setPage(0,false);flash("Ricetta salvata.");
   }
 });
 /* Effetto visivo della pressione prolungata: la riga si schiaccia piano e rimbalza quando compare la tendina */
